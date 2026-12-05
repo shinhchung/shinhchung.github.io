@@ -1,0 +1,48 @@
+name: Verify private market news source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: market-news-read
+    steps:
+      - name: Checkout website source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout the private news archive
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: shinhchung/market-news
+          ref: main
+          path: .market-news-source
+          ssh-key: ${{ secrets.MARKET_NEWS_DEPLOY_KEY }}
+          ssh-strict: true
+          persist-credentials: false
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf
+        with:
+          hugo-version: '0.160.0'
+          extended: true
+      - name: Build baseline and candidate without deploying
+        run: |
+          set -eu
+          hugo --minify --destination "$RUNNER_TEMP/baseline"
+          python3 scripts/sync_market_news.py .market-news-source
+          hugo --minify --destination "$RUNNER_TEMP/candidate"
+          test -s "$RUNNER_TEMP/candidate/index.html"
+          test -s "$RUNNER_TEMP/candidate/news/index.html"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os
+          root = Path(os.environ["RUNNER_TEMP"])
+          base, curr = (root / mode / "news" for mode in ("baseline", "candidate"))
+          old = {p.relative_to(base) for p in base.rglob("index.html")}
+          new = {p.relative_to(curr) for p in curr.rglob("index.html")}
+          if not old or old - new:
+              raise SystemExit("Candidate is missing one or more published news URLs")
+          print(f"Verified {len(old)} original news URLs; candidate contains {len(new)}.")
+          PYTHON
