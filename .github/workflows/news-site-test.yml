@@ -1,0 +1,87 @@
+name: News mirror end-to-end test (manual, no Pages deploy)
+
+# Builds the site with a market-news TEST branch (name must start with e2e-) and
+# pushes the news subset to branch news-site-test only. Never deploys Pages.
+on:
+  workflow_dispatch:
+    inputs:
+      news_ref:
+        description: "market-news branch holding the test article (must start with e2e-)"
+        required: true
+        default: e2e-test
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-site-test
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: market-news-read
+    steps:
+      - name: Check the test ref name
+        env:
+          NEWS_REF: ${{ inputs.news_ref }}
+        run: |
+          set -eu
+          printf '%s' "$NEWS_REF" | grep -Eq '^e2e-[a-z0-9-]{1,40}$' || { echo "news_ref must match e2e-*"; exit 1; }
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout the private news archive (test branch)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: shinhchung/market-news
+          ref: ${{ inputs.news_ref }}
+          path: .market-news-source
+          ssh-key: ${{ secrets.MARKET_NEWS_DEPLOY_KEY }}
+          ssh-strict: true
+          persist-credentials: false
+      - name: Copy news into Hugo's build workspace
+        run: python3 scripts/sync_market_news.py .market-news-source --retain-legacy-during-cutover
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf
+        with:
+          hugo-version: '0.160.0'
+          extended: true
+      - name: Build
+        run: hugo --minify
+      - name: Publish referenced news images
+        run: python3 scripts/publish_news_images.py .market-news-source public
+      - name: Export the news subset
+        run: python3 scripts/export_news_site.py public "$RUNNER_TEMP/news-site-test"
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-site-test
+          path: ${{ runner.temp }}/news-site-test
+          retention-days: 1
+
+  push:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download
+        uses: actions/download-artifact@v4
+        with:
+          name: news-site-test
+          path: ${{ runner.temp }}/news-site-test
+      - name: Push branch news-site-test
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/news-site-test"
+          git init -q -b news-site-test
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "news-site-test from ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/news-site-test
