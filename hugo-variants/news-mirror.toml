@@ -1,0 +1,5 @@
+# trading.hnghd.com/news/ build: same pages as today, but news canonical/og:url/@id point at
+# trading.hnghd.com. Menu, tags and other sections keep linking to me.hnghd.com (baseURL unchanged).
+# Used as: hugo --config hugo.toml,hugo-variants/news-mirror.toml --destination public-trading
+[params]
+  newsPublicBase = "https://trading.hnghd.com"

@@ -1,0 +1,17 @@
+{{- /* me.hnghd.com news stub after the move to trading.hnghd.com: canonical + instant refresh.
+       GitHub Pages cannot send HTTP 301s, so this is the per-article redirect. */ -}}
+{{- $u := partial "news_public_url.html" . -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language }}">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} | {{ site.Title }}</title>
+<link rel="canonical" href="{{ $u }}">
+<meta http-equiv="refresh" content="0; url={{ $u }}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>location.replace({{ $u }} + location.search + location.hash);</script>
+</head>
+<body>
+<p>呢篇文章已經搬到 / This article has moved to: <a href="{{ $u }}">{{ $u }}</a></p>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{{- /* Public URL of a page. When params.newsPublicBase is set (cutover builds only),
+       news-section pages resolve to that host (https://trading.hnghd.com) instead of baseURL. */ -}}
+{{- $u := .Permalink -}}
+{{- $base := site.Params.newsPublicBase -}}
+{{- if and $base (eq .Section "news") -}}
+  {{- $u = printf "%s%s" (strings.TrimSuffix "/" $base) .RelPermalink -}}
+{{- end -}}
+{{- return $u -}}

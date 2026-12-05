@@ -46,10 +46,21 @@ jobs:
         with:
           hugo-version: '0.160.0'
           extended: true
-      - name: Build
-        run: hugo --minify
+      - name: Build me.hnghd.com (news pages become redirect stubs to trading.hnghd.com)
+        run: hugo --minify --config hugo.toml,hugo-variants/news-redirect.toml
       - name: Publish referenced news images
         run: python3 scripts/publish_news_images.py .market-news-source public
+      - name: Build the trading.hnghd.com news pages
+        run: |
+          set -eu
+          hugo --minify --config hugo.toml,hugo-variants/news-mirror.toml --destination public-trading
+          python3 scripts/publish_news_images.py .market-news-source public-trading
+      - name: Upload the trading news build
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-trading
+          path: public-trading
+          retention-days: 1
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
@@ -69,7 +80,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   publish-news-site:
-    # Mirror the already-deployed public news pages to branch news-site for
+    # Publish the trading.hnghd.com news build to branch news-site for
     # https://trading.hnghd.com/news/ (the VPS pulls it anonymously).
     # Runs only after a successful Pages deploy; no access to the private archive.
     needs: deploy
@@ -84,17 +95,13 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Download the Pages artifact
+      - name: Download the trading news build
         uses: actions/download-artifact@v4
         with:
-          name: github-pages
-          path: ${{ runner.temp }}/pages
+          name: news-trading
+          path: ${{ runner.temp }}/site
       - name: Export the news subset
-        run: |
-          set -eu
-          mkdir -p "$RUNNER_TEMP/site"
-          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C "$RUNNER_TEMP/site"
-          python3 scripts/export_news_site.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/news-site"
+        run: python3 scripts/export_news_site.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/news-site" --news-sitemap https://trading.hnghd.com
       - name: Push branch news-site
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

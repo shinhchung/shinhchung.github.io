@@ -2,6 +2,9 @@
 {{- errorf "=> hugo v0.146.0 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
 
+{{- if and site.Params.newsRedirect (eq .Section "news") }}
+{{- partial "news-redirect.html" . }}
+{{- else }}
 <!DOCTYPE html>
 {{- $theme := site.Params.defaultTheme | default "auto" }}
 {{- if eq $theme "dark" }}
@@ -141,3 +144,4 @@
 </body>
 
 </html>
+{{- end }}
