@@ -39,6 +39,7 @@ jobs:
           hugo --minify --destination "$RUNNER_TEMP/baseline"
           python3 - <<'PYTHON'
           from pathlib import Path
+          import base64
           public = Path("content/news")
           private = Path(".market-news-source/content/news")
           copies = sorted(public.glob("*.md"))
@@ -50,9 +51,19 @@ jobs:
           demo = private / "2000-01-01-morning-brief.md"
           with demo.open("x", encoding="utf-8") as f:
               f.write('---\ntitle: "新聞發佈 Demo | 路由測試"\ndate: 2000-01-01\nurl: /news/_routing-demo/\n---\n\n只供測試，並非新聞或投資建議。呢篇只喺測試版出現。\n\n## 測試內容\n\n舊站嘅 Markdown 副本已從測試工作目錄移走；Hugo 由新 repo 讀取文章，舊新聞網址照舊。\n')
+          with demo.open("a", encoding="utf-8") as f:
+              f.write("\n![測試像素，不是市場數據](/news/images/2000-01-01-morning-brief/fixture.png)\n")
+          media = private / "images" / "2000-01-01-morning-brief"
+          media.mkdir(parents=True, exist_ok=False)
+          rgba = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a1ZQAAAAASUVORK5CYII=")
+          (media / "fixture.png").write_bytes(rgba)
+          (media / "not-referenced.png").write_bytes(rgba)
           PYTHON
           python3 scripts/sync_market_news.py .market-news-source
           hugo --minify --destination "$RUNNER_TEMP/candidate"
+          python3 scripts/publish_news_images.py .market-news-source "$RUNNER_TEMP/candidate"
+          cmp .market-news-source/content/news/images/2000-01-01-morning-brief/fixture.png "$RUNNER_TEMP/candidate/news/images/2000-01-01-morning-brief/fixture.png"
+          test ! -e "$RUNNER_TEMP/candidate/news/images/2000-01-01-morning-brief/not-referenced.png"
           python3 - <<'PYTHON'
           from pathlib import Path
           import os
