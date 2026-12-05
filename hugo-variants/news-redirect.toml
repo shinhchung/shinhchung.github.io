@@ -1,0 +1,11 @@
+# me.hnghd.com build AFTER the news move: news pages become redirect stubs to trading.hnghd.com
+# and are left out of the sitemap. Used as: hugo --config hugo.toml,hugo-variants/news-redirect.toml
+[params]
+  newsPublicBase = "https://trading.hnghd.com"
+  newsRedirect = true
+
+[[cascade]]
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    path = "{/news,/news/**}"

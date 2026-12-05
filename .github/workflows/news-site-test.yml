@@ -49,12 +49,12 @@ jobs:
         with:
           hugo-version: '0.160.0'
           extended: true
-      - name: Build
-        run: hugo --minify
+      - name: Build (trading.hnghd.com news variant)
+        run: hugo --minify --config hugo.toml,hugo-variants/news-mirror.toml --destination public-trading
       - name: Publish referenced news images
-        run: python3 scripts/publish_news_images.py .market-news-source public
+        run: python3 scripts/publish_news_images.py .market-news-source public-trading
       - name: Export the news subset
-        run: python3 scripts/export_news_site.py public "$RUNNER_TEMP/news-site-test"
+        run: python3 scripts/export_news_site.py public-trading "$RUNNER_TEMP/news-site-test" --news-sitemap https://trading.hnghd.com
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
