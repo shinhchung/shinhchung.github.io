@@ -22,8 +22,9 @@ def markdown(directory: Path):
     return files
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python3 scripts/sync_market_news.py ARCHIVE_CHECKOUT")
+    keep_legacy = len(sys.argv) == 3 and sys.argv[2] == "--retain-legacy-during-cutover"
+    if len(sys.argv) != 2 and not keep_legacy:
+        raise SystemExit("usage: sync_market_news.py ARCHIVE_CHECKOUT [--retain-legacy-during-cutover]")
     archive = Path(sys.argv[1]).resolve() / "content" / "news"
     destination = ROOT / "content" / "news"
     if archive == destination:
@@ -34,7 +35,9 @@ def main():
         raise SystemExit("Private news checkout is empty or missing its section index")
     missing = local.keys() - sources.keys()
     if missing:
-        raise SystemExit(f"Private archive lacks {len(missing)} legacy news files; not publishing")
+        if not keep_legacy:
+            raise SystemExit(f"Private archive lacks {len(missing)} legacy news files; not publishing")
+        print(f"::warning::Kept {len(missing)} legacy-only news files during migration.")
     for filename, source in sources.items():
         target = destination / filename
         if target.exists() and source.read_bytes() == target.read_bytes():
