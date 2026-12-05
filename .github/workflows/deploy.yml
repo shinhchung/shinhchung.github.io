@@ -67,3 +67,44 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  publish-news-site:
+    # Mirror the already-deployed public news pages to branch news-site for
+    # https://trading.hnghd.com/news/ (the VPS pulls it anonymously).
+    # Runs only after a successful Pages deploy; no access to the private archive.
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: news-site
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download the Pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+      - name: Export the news subset
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/site"
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C "$RUNNER_TEMP/site"
+          python3 scripts/export_news_site.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/news-site"
+      - name: Push branch news-site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          revision="$(jq -r .revision data/market-news-revision.json)"
+          cd "$RUNNER_TEMP/news-site"
+          git init -q -b news-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "news-site from ${GITHUB_SHA} (market-news ${revision})"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/news-site
