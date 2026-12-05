@@ -1,6 +1,9 @@
 name: Verify private market news source
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/verify-market-news.yml"]
 permissions:
   contents: read
 jobs:
@@ -27,14 +30,26 @@ jobs:
         with:
           hugo-version: '0.160.0'
           extended: true
-      - name: Build baseline and candidate without deploying
+      - name: Exercise cleanup and a new demo article without deploying
         run: |
           set -eu
           hugo --minify --destination "$RUNNER_TEMP/baseline"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          public = Path("content/news")
+          private = Path(".market-news-source/content/news")
+          copies = sorted(public.glob("*.md"))
+          if not copies or any(p.is_symlink() or not (private / p.name).is_file() or p.read_bytes() != (private / p.name).read_bytes() for p in copies):
+              raise SystemExit("One or more old files are not exact archived duplicates")
+          for path in copies:
+              path.unlink()
+          print(f"Removed {len(copies)} verified duplicates in the disposable runner only.")
+          demo = private / "2000-01-01-morning-brief.md"
+          with demo.open("x", encoding="utf-8") as f:
+              f.write('---\ntitle: "新聞發佈 Demo | 路由測試"\ndate: 2000-01-01\nurl: /news/_routing-demo/\n---\n\n只供測試，並非新聞或投資建議。呢篇只喺測試版出現。\n\n## 測試內容\n\n舊站嘅 Markdown 副本已從測試工作目錄移走；Hugo 由新 repo 讀取文章，舊新聞網址照舊。\n')
+          PYTHON
           python3 scripts/sync_market_news.py .market-news-source
           hugo --minify --destination "$RUNNER_TEMP/candidate"
-          test -s "$RUNNER_TEMP/candidate/index.html"
-          test -s "$RUNNER_TEMP/candidate/news/index.html"
           python3 - <<'PYTHON'
           from pathlib import Path
           import os
@@ -42,7 +57,12 @@ jobs:
           base, curr = (root / mode / "news" for mode in ("baseline", "candidate"))
           old = {p.relative_to(base) for p in base.rglob("index.html")}
           new = {p.relative_to(curr) for p in curr.rglob("index.html")}
-          if not old or old - new:
-              raise SystemExit("Candidate is missing one or more published news URLs")
-          print(f"Verified {len(old)} original news URLs; candidate contains {len(new)}.")
+          demo = Path("_routing-demo/index.html")
+          if not old or new != old | {demo} or demo in old:
+              raise SystemExit("Candidate must keep every old news URL and add exactly the demo URL")
+          if "只供測試" not in (curr / demo).read_text():
+              raise SystemExit("Demo article did not render")
+          if not (root / "candidate/index.html").is_file():
+              raise SystemExit("Website homepage did not build")
+          print(f"PASS: all {len(old)} existing news URLs plus the isolated demo.")
           PYTHON
