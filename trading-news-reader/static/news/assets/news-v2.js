@@ -1,10 +1,13 @@
 'use strict';
 (() => {
   const button = document.querySelector('#language');
+  const zhArticle = document.querySelector('[data-article-zh]');
+  const enArticle = document.querySelector('[data-article-en]');
+  const englishFallback = document.querySelector('[data-english-fallback]');
   const texts = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
   const input = document.querySelector('#find'), controls = document.querySelector('#archive-controls');
   const filters = [...document.querySelectorAll('[data-filter]')];
-  const rows = [...document.querySelectorAll('.story-item')].map(el => [el, el.textContent.toLocaleLowerCase()]);
+  const rows = [...document.querySelectorAll('.story-item')].map(el => [el, [el.textContent, el.querySelector('.story-name')?.dataset.en || ''].join(' ').toLocaleLowerCase()]);
   const count = document.querySelector('#results'), empty = document.querySelector('#empty'), list = document.querySelector('#stories');
   const groups = [...list.querySelectorAll('.archive-year, .archive-month')];
   let unfilteredOpen = null;
@@ -51,6 +54,11 @@
   function setLanguage() {
     document.documentElement.lang = language === 'en' ? 'en' : 'zh-Hant';
     for (const [el, original] of texts) el.textContent = language === 'en' ? el.dataset.en : original;
+    if (zhArticle && enArticle) {
+      zhArticle.hidden = language === 'en';
+      enArticle.hidden = language !== 'en';
+    }
+    if (englishFallback) englishFallback.hidden = language !== 'en';
     button.textContent = language === 'en' ? '中' : 'EN';
     button.setAttribute('aria-label', language === 'en' ? '切換到中文' : 'Switch to English');
     input.placeholder = language === 'en' ? 'Search title or date' : '搜尋標題或日期';
