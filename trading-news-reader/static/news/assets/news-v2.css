@@ -81,3 +81,15 @@ time,#results,.meta-label{color:var(--muted);font:.75rem/1.6 var(--mono)}
 .archive-year>summary:focus-visible,.archive-month>summary:focus-visible{outline-offset:-4px}
 .archive-entries{list-style:none;margin:0;padding:0}
 .archive-month .story-link{padding-inline-start:24px}
+
+/* Meaningful text accents scoped to market briefs. Copy and signs are retained. */
+.reader .prose .market-tone--up,.market-legend .market-tone--up{color:#86e3b7}
+.reader .prose .market-tone--down,.market-legend .market-tone--down{color:#ffadb7}
+.reader .prose .market-tone--watch,.market-legend .market-tone--watch{color:#f4cc86}
+.reader .prose .market-tone--watch{text-decoration:underline dotted;text-underline-offset:.23em}
+.market-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:11px 0 0;font-size:.82rem}
+@media print{
+ .reader .prose .market-tone--up,.market-legend .market-tone--up{color:#175941}
+ .reader .prose .market-tone--down,.market-legend .market-tone--down{color:#942e45}
+ .reader .prose .market-tone--watch,.market-legend .market-tone--watch{color:#755010}
+}

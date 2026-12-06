@@ -1,0 +1,7 @@
+{{- $tone := .Get 0 -}}
+{{- $text := .Get 1 -}}
+{{- if and (in (slice "up" "down" "watch") $tone) $text -}}
+  <strong class="market-tone market-tone--{{ $tone }}">{{ $text }}</strong>
+{{- else -}}
+  {{- errorf "market-tone expects up, down or watch plus nonempty plain text at %s" .Position -}}
+{{- end -}}

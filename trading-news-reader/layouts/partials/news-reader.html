@@ -1,18 +1,19 @@
 {{ $article := .article }}
+{{ $body := $article.Content }}
 <section class="news-heading">
   <div class="eyebrow"><span></span> MARKET DESK <b>01 / NEWS</b></div>
-  {{ if .page.IsPage }}<p class="news-title" data-en="Market News">市場新聞</p>{{ else }}<h1 class="news-title" data-en="Market News">市場新聞</h1>{{ end }}
-  <p class="news-subtitle" data-en="Morning and evening market reports">早晚市場報告</p>
+  {{ if .page.IsPage }}<p class="news-title" data-en="Market News">σ╕éσá┤µû░Φü₧</p>{{ else }}<h1 class="news-title" data-en="Market News">σ╕éσá┤µû░Φü₧</h1>{{ end }}
+  <p class="news-subtitle" data-en="Morning and evening market reports">µù⌐µÖÜσ╕éσá┤σá▒σæè</p>
 </section>
 <div class="news-workspace">
   <aside class="story-index" aria-labelledby="story-list-title">
     <div class="list-head">
-      <h2 id="story-list-title" data-en="News list">新聞列表</h2>
+      <h2 id="story-list-title" data-en="News list">µû░Φü₧σêùΦí¿</h2>
       <span id="results" aria-live="polite"></span>
     </div>
     <div class="list-tools" id="archive-controls" hidden>
-      <label class="search"><span aria-hidden="true">⌕</span><input id="find" type="search" aria-label="搜尋新聞" placeholder="搜尋標題或日期" autocomplete="off"></label>
-      <div class="filters" role="group" aria-label="Report type"><button data-filter="all" aria-pressed="true" data-en="All">全部</button><button data-filter="morning" aria-pressed="false" data-en="Morning">晨報</button><button data-filter="evening" aria-pressed="false" data-en="Evening">晚報</button></div>
+      <label class="search"><span aria-hidden="true">Γîò</span><input id="find" type="search" aria-label="µÉ£σ░ïµû░Φü₧" placeholder="µÉ£σ░ïµ¿ÖΘíîµêûµùÑµ£ƒ" autocomplete="off"></label>
+      <div class="filters" role="group" aria-label="Report type"><button data-filter="all" aria-pressed="true" data-en="All">σà¿Θâ¿</button><button data-filter="morning" aria-pressed="false" data-en="Morning">µÖ¿σá▒</button><button data-filter="evening" aria-pressed="false" data-en="Evening">µÖÜσá▒</button></div>
     </div>
     <div class="story-list" id="stories" role="group" aria-labelledby="story-list-title">
       {{ if $article.Params.robotsNoIndex }}
@@ -22,16 +23,23 @@
       {{ end }}
       {{ partial "news-archive.html" (dict "stories" .stories "article" $article) }}
     </div>
-    <p id="empty" class="empty-list" hidden data-en="No results. Try another keyword.">搵唔到符合嘅新聞。</p>
+    <p id="empty" class="empty-list" hidden data-en="No results. Try another keyword.">µÉ╡σööσê░τ¼ªσÉêσÿàµû░Φü₧πÇé</p>
   </aside>
   <section class="reader" id="reader" aria-labelledby="article-title">
     <header class="reader-head">
       <div class="eyebrow"><span></span> MARKET BRIEF</div>
       {{ if .page.IsPage }}<h1 id="article-title">{{ index (split $article.Title "|") 0 }}</h1>{{ else }}<h2 id="article-title">{{ index (split $article.Title "|") 0 }}</h2>{{ end }}
       <div class="meta">{{ partial "report-label.html" $article }}<time datetime="{{ $article.Date.Format "2006-01-02" }}">{{ $article.Date.Format "2006-01-02" }}</time>
-        {{ if $article.Params.robotsNoIndex }}<span class="meta-label" data-en="Preview · not a scheduled brief">預覽 · 非定時早晚報</span>{{ else if not .page.IsPage }}<span class="meta-label" data-en="Latest report">最新報告</span>{{ end }}
+        {{ if $article.Params.robotsNoIndex }}<span class="meta-label" data-en="Preview ┬╖ not a scheduled brief">ΘáÉΦª╜ ┬╖ Θ¥₧σ«ÜµÖéµù⌐µÖÜσá▒</span>{{ else if not .page.IsPage }}<span class="meta-label" data-en="Latest report">µ£Çµû░σá▒σæè</span>{{ end }}
       </div>
+    {{ if in $body "market-tone--" }}
+      <div class="market-legend" role="group" aria-label="市場重點顏色">
+        <strong class="market-tone--up" data-en="Up / positive">升幅／利好</strong>
+        <strong class="market-tone--down" data-en="Down / negative">跌幅／利淡</strong>
+        <strong class="market-tone--watch" data-en="Risk / unconfirmed">風險／待確認</strong>
+      </div>
+    {{ end }}
     </header>
-    <article class="prose" lang="zh-Hant">{{ $article.Content }}</article>
+    <article class="prose" lang="zh-Hant">{{ $body }}</article>
   </section>
 </div>
