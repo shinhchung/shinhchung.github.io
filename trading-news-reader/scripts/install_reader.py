@@ -32,7 +32,7 @@ readme = dst.parent / "README.md"
 readme.write_text(
     "# news-site (generated, do not edit)\n\n"
     "Trading uses the standalone Quantum Blazar reader rendered from the same "
-    "pinned news archive as the blog. The Pages site keeps its own layout. "
+    "pinned private news archive. The personal Pages site has only redirect stubs. "
     "The VPS syncs this branch anonymously.\n",
     encoding="utf-8",
 )

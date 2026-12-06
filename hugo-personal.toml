@@ -1,0 +1,11 @@
+# Personal Pages output must exclude the entire news section from Hugo itself
+# so news is absent from search, feeds, archives, and taxonomy pages.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+  files = ["! news/**"]
+
+[[module.mounts]]
+  source = "static"
+  target = "static"
+  files = ["! images/news/**"]
