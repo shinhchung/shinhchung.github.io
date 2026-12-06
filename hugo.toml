@@ -34,7 +34,6 @@ Here is a quick guide to what you can explore in each section:
 
 *   **✍️ [Blog](/blog/)** — In-depth articles, personal reflections, tech deep-dives, and life experiences.
 *   **📝 [Notes](/notes/)** — Short-form programming snippets, useful code guides, daily reads, and quick thoughts.
-*   **📰 [News](/news/)** — Curated tech updates, trending industry news, and interesting articles I discover.
 *   **[Project](/tags/project/)** — Selected projects I’ve built and shared.
 *   **🔍 [Search](/search/)** & **🗃️ [Archive](/archive/)** — Quickly search or browse all my past posts chronologically.
 
@@ -78,10 +77,6 @@ Feel free to click around, and feel free to connect with me via the social links
     name = "Notes"
     url = "/notes/"
     weight = 2
-  [[menu.main]]
-    name = "News"
-    url = "/news/"
-    weight = 4
   [[menu.main]]
     name = "Project"
     url = "/tags/project/"

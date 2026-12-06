@@ -1,7 +1,6 @@
 order:
   - blog
   - notes
-  - news
 
 meta:
   blog:
@@ -12,7 +11,3 @@ meta:
     title: "Notes"
     intro: "Study notes, saved references, and dev logs."
     description: "Short updates, study notes, code logs, and quick captures."
-  news:
-    title: "News"
-    intro: "Daily briefings and things worth paying attention to."
-    description: "Curated briefings, roundups, and timely updates."
