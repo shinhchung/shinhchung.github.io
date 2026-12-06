@@ -1,4 +1,5 @@
 {{ $article := .article }}
+{{ $body := $article.Content }}
 <section class="news-heading">
   <div class="eyebrow"><span></span> MARKET DESK <b>01 / NEWS</b></div>
   {{ if .page.IsPage }}<p class="news-title" data-en="Market News">市場新聞</p>{{ else }}<h1 class="news-title" data-en="Market News">市場新聞</h1>{{ end }}
@@ -31,7 +32,14 @@
       <div class="meta">{{ partial "report-label.html" $article }}<time datetime="{{ $article.Date.Format "2006-01-02" }}">{{ $article.Date.Format "2006-01-02" }}</time>
         {{ if $article.Params.robotsNoIndex }}<span class="meta-label" data-en="Preview · not a scheduled brief">預覽 · 非定時早晚報</span>{{ else if not .page.IsPage }}<span class="meta-label" data-en="Latest report">最新報告</span>{{ end }}
       </div>
+    {{ if in $body "market-tone--" }}
+      <div class="market-legend" role="group" aria-label="市場重點顏色">
+        <strong class="market-tone--up" data-en="Up / positive">升幅／利好</strong>
+        <strong class="market-tone--down" data-en="Down / negative">跌幅／利淡</strong>
+        <strong class="market-tone--watch" data-en="Risk / unconfirmed">風險／待確認</strong>
+      </div>
+    {{ end }}
     </header>
-    <article class="prose" lang="zh-Hant">{{ $article.Content }}</article>
+    <article class="prose" lang="zh-Hant">{{ $body }}</article>
   </section>
 </div>
