@@ -1,0 +1,38 @@
+{{ $buckets := newScratch }}
+{{ $years := slice }}
+{{ $months := slice }}
+{{ range .stories }}
+  {{ $year := .Date.Format "2006" }}
+  {{ $month := .Date.Format "2006-01" }}
+  {{ $years = $years | append $year }}
+  {{ $months = $months | append $month }}
+  {{ $buckets.Add $month (slice .) }}
+{{ end }}
+{{ $selected := .article }}
+{{ $openDate := $selected.Date }}
+{{ if and $selected.Params.robotsNoIndex (len .stories) }}
+  {{ $openDate = (index .stories 0).Date }}
+{{ end }}
+{{ $openYear := $openDate.Format "2006" }}
+{{ $openMonth := $openDate.Format "2006-01" }}
+{{ range (sort (uniq $years) "value" "desc") }}
+  {{ $year := . }}
+  <details class="archive-year" data-year="{{ $year }}"{{ if eq $year $openYear }} open{{ end }}>
+    <summary><span data-en="{{ $year }}">{{ $year }} 年</span></summary>
+    {{ range (sort (uniq $months) "value" "desc") }}
+      {{ $month := . }}
+      {{ if strings.HasPrefix $month (printf "%s-" $year) }}
+        {{ $items := $buckets.Get $month }}
+        {{ $date := (index $items 0).Date }}
+        <details class="archive-month" data-month="{{ $month }}"{{ if eq $month $openMonth }} open{{ end }}>
+          <summary><span data-en="{{ $date.Format "January" }}">{{ $date.Format "1" }} 月</span></summary>
+          <ul class="archive-entries">
+            {{ range $items }}
+              {{ partial "news-row.html" (dict "story" . "current" (eq .RelPermalink $selected.RelPermalink)) }}
+            {{ end }}
+          </ul>
+        </details>
+      {{ end }}
+    {{ end }}
+  </details>
+{{ end }}
