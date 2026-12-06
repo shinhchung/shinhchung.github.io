@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08111f">
+<meta name="theme-color" content="#070d16">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>{{ .Title }} · Quantum Blazar</title>
 <link rel="canonical" href="{{ .Permalink }}">
@@ -11,11 +11,23 @@
 <script defer src="/news/assets/news-v2.js?v={{ readFile "static/news/assets/news-v2.js" | crypto.SHA256 }}"></script>
 </head><body>
 <a class="skip" href="#reader" data-en="Skip to content">跳到內容</a>
-<header class="top">
-  <div class="bar">
-    <a href="/news/" class="brand"><span class="mark" aria-hidden="true">✦</span><span><strong>Quantum Blazar</strong><small>MARKET INTELLIGENCE</small></span></a>
-    <nav aria-label="Quantum Blazar"><a href="/" data-en="Dashboard">交易面板</a><a href="/news/" class="here"{{ if not .IsPage }} aria-current="page"{{ end }} data-en="Market News">市場新聞</a></nav>
-    <button type="button" id="language" aria-label="Switch to English">EN</button>
+<header class="top-bar focus-top-bar">
+  <div class="top-bar-left">
+    <a href="/" class="logo focus-logo"><img class="logo-mark" src="/news/assets/qb-mark.svg" width="34" height="34" alt=""><div><h1>Quantum Blazar</h1><span class="logo-subtitle">Decision intelligence &amp; execution</span></div></a>
+    <button id="mobileHeaderToggleBtn" class="mobile-header-toggle" type="button" aria-controls="mobileHeaderControls" aria-expanded="true"><span id="mobileHeaderToggleIcon" aria-hidden="true">^</span><span id="mobileHeaderToggleText">Hide</span></button>
+  </div>
+  <nav class="tabs focus-tabs" id="mainTabs" aria-label="Quantum Blazar">
+    <a class="tab" href="/" data-en="Context Leadership">板塊強勢</a>
+    <a class="tab" href="/" data-en="Market Map">市場地圖</a>
+    <a class="tab" href="/?view=watchList" data-en="Watch List">觀察名單</a>
+    <a class="tab" href="/" data-en="X News Intel">X 新聞情報</a>
+    <a class="tab active" href="/news/" aria-current="page" data-en="Market News">市場新聞</a>
+    <a class="tab" href="/" data-en="Flows &amp; Positioning">資金流向與倉位</a>
+    <a class="tab" href="/" data-en="Paper Trading">模擬交易</a>
+    <a class="tab" href="/" data-en="Timing Lab">時機實驗室</a>
+  </nav>
+  <div id="mobileHeaderControls" class="top-bar-right mobile-header-controls">
+    <button type="button" id="language" class="btn" aria-label="Switch to English">🌐 English</button>
   </div>
 </header>
 <main id="main" class="shell">{{ block "main" . }}{{ end }}</main>
