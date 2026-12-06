@@ -1,0 +1,11 @@
+baseURL = "https://trading.hnghd.com/"
+languageCode = "zh-Hant"
+title = "Quantum Blazar · Market News"
+disableKinds = ["home", "taxonomy", "term", "RSS", "sitemap", "robotsTXT"]
+timeZone = "America/New_York"
+
+[permalinks]
+  news = "/news/:slug/"
+
+[markup.goldmark.renderer]
+  unsafe = false

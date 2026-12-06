@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ $stories := ((.Site.GetPage "/news").RegularPages.ByDate.Reverse) }}
+{{ partial "news-reader.html" (dict "page" . "article" . "stories" $stories) }}
+{{ end }}

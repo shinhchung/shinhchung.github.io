@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>{{ .Title }} · Quantum Blazar</title>
+<link rel="canonical" href="{{ .Permalink }}">
+{{ if .Params.robotsNoIndex }}<meta name="robots" content="noindex,nofollow">{{ end }}
+<link rel="stylesheet" href="/news/assets/news-v2.css">
+<script defer src="/news/assets/news-v2.js"></script>
+</head><body>
+<a class="skip" href="#reader" data-en="Skip to content">跳到內容</a>
+<header class="top">
+  <div class="bar">
+    <a href="/news/" class="brand"><span class="mark" aria-hidden="true">✦</span><span><strong>Quantum Blazar</strong><small>MARKET INTELLIGENCE</small></span></a>
+    <nav aria-label="Quantum Blazar"><a href="/" data-en="Dashboard">交易面板</a><a href="/news/" class="here"{{ if not .IsPage }} aria-current="page"{{ end }} data-en="Market News">市場新聞</a></nav>
+    <button type="button" id="language" aria-label="Switch to English">EN</button>
+  </div>
+</header>
+<main id="main" class="shell">{{ block "main" . }}{{ end }}</main>
+<footer class="foot shell"><span>QUANTUM BLAZAR</span><small data-en="Market research · For information only">市場研究 · 資訊用途</small></footer>
+</body></html>
