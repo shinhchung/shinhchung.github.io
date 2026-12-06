@@ -1,0 +1,14 @@
+{{- $ranked := slice -}}
+{{- range . -}}
+  {{- $type := partial "report-type.html" . -}}
+  {{- $slot := 0 -}}
+  {{- if eq $type "morning" -}}{{- $slot = 1 -}}{{- end -}}
+  {{- if eq $type "evening" -}}{{- $slot = 2 -}}{{- end -}}
+  {{- $key := printf "%s-%d-%020d-%s" (.Date.Format "2006-01-02") $slot .Date.Unix .RelPermalink -}}
+  {{- $ranked = $ranked | append (dict "key" $key "page" .) -}}
+{{- end -}}
+{{- $ordered := slice -}}
+{{- range sort $ranked "key" "desc" -}}
+  {{- $ordered = $ordered | append .page -}}
+{{- end -}}
+{{- return $ordered -}}
