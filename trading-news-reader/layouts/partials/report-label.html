@@ -1,0 +1,1 @@
+{{ $kind := partial "report-type.html" . }}<span class="chip {{ $kind }}">{{ if eq $kind "morning" }}<span data-en="Morning brief">晨報</span>{{ else if eq $kind "evening" }}<span data-en="Evening brief">晚報</span>{{ else if eq $kind "demo" }}<span data-en="Image demo">配圖示範</span>{{ else }}<span data-en="Market brief">市場簡報</span>{{ end }}</span>

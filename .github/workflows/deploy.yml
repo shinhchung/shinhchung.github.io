@@ -50,6 +50,19 @@ jobs:
         run: hugo --minify
       - name: Publish referenced news images
         run: python3 scripts/publish_news_images.py .market-news-source public
+      - name: Build the trading news reader from the same pinned archive
+        id: trading-reader
+        continue-on-error: true
+        run: bash trading-news-reader/scripts/build_news.sh .market-news-source "$RUNNER_TEMP/trading-reader"
+      - name: Upload trading-only news reader
+        if: steps.trading-reader.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: trading-news-reader
+          path: ${{ runner.temp }}/trading-reader
+          retention-days: 1
+          if-no-files-found: error
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
@@ -69,9 +82,9 @@ jobs:
         uses: actions/deploy-pages@v4
 
   publish-news-site:
-    # Mirror the already-deployed public news pages to branch news-site for
-    # https://trading.hnghd.com/news/ (the VPS pulls it anonymously).
-    # Runs only after a successful Pages deploy; no access to the private archive.
+    # Preserve the old Pages site and export its compatibility assets, but
+    # use the separately rendered reader on trading.hnghd.com only.
+    # Runs only after successful Pages deploy; no private-archive credential.
     needs: deploy
     runs-on: ubuntu-latest
     permissions:
@@ -89,12 +102,18 @@ jobs:
         with:
           name: github-pages
           path: ${{ runner.temp }}/pages
+      - name: Download the trading reader
+        uses: actions/download-artifact@v4
+        with:
+          name: trading-news-reader
+          path: ${{ runner.temp }}/trading-reader
       - name: Export the news subset
         run: |
           set -eu
           mkdir -p "$RUNNER_TEMP/site"
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C "$RUNNER_TEMP/site"
           python3 scripts/export_news_site.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/news-site"
+          python3 trading-news-reader/scripts/install_reader.py "$RUNNER_TEMP/news-site" "$RUNNER_TEMP/trading-reader"
       - name: Push branch news-site
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

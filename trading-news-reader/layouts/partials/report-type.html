@@ -1,0 +1,4 @@
+{{- if .Params.robotsNoIndex -}}demo
+{{- else if and .File (strings.HasSuffix .File.BaseFileName "-morning-brief") -}}morning
+{{- else if and .File (strings.HasSuffix .File.BaseFileName "-evening-brief") -}}evening
+{{- else -}}brief{{- end -}}

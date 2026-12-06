@@ -1,0 +1,7 @@
+{{ $story := .story }}
+<li class="story-item" data-kind="{{ partial "report-type.html" $story }}">
+  <a class="story-link" href="{{ $story.RelPermalink }}"{{ if .current }} aria-current="page"{{ end }}>
+    <span class="story-topline">{{ partial "report-label.html" $story }}<time datetime="{{ $story.Date.Format "2006-01-02" }}">{{ $story.Date.Format "2006-01-02" }}</time></span>
+    <span class="story-name">{{ index (split $story.Title "|") 0 }}</span>
+  </a>
+</li>
