@@ -93,3 +93,7 @@ time,#results,.meta-label{color:var(--muted);font:.75rem/1.6 var(--mono)}
  .reader .prose .market-tone--down,.market-legend .market-tone--down{color:#942e45}
  .reader .prose .market-tone--watch,.market-legend .market-tone--watch{color:#755010}
 }
+
+/* Switch translated report bodies with the existing reader language control. */
+.reader [data-article-en][hidden], .reader [data-article-zh][hidden], .translation-note[hidden]{display:none!important}
+.translation-note{margin:16px clamp(17px,4vw,32px) 0;color:var(--soft);font-size:.88rem}

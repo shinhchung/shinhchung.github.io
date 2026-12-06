@@ -1,5 +1,6 @@
 {{ $article := .article }}
 {{ $body := $article.Content }}
+{{ $english := and $article.Params.title_en $article.Params.body_en }}
 <section class="news-heading">
   <div class="eyebrow"><span></span> MARKET DESK <b>01 / NEWS</b></div>
   {{ if .page.IsPage }}<p class="news-title" data-en="Market News">市場新聞</p>{{ else }}<h1 class="news-title" data-en="Market News">市場新聞</h1>{{ end }}
@@ -28,7 +29,7 @@
   <section class="reader" id="reader" aria-labelledby="article-title">
     <header class="reader-head">
       <div class="eyebrow"><span></span> MARKET BRIEF</div>
-      {{ if .page.IsPage }}<h1 id="article-title">{{ index (split $article.Title "|") 0 }}</h1>{{ else }}<h2 id="article-title">{{ index (split $article.Title "|") 0 }}</h2>{{ end }}
+      {{ if .page.IsPage }}<h1 id="article-title"{{ if $english }} data-en="{{ $article.Params.title_en }}"{{ end }}>{{ index (split $article.Title "|") 0 }}</h1>{{ else }}<h2 id="article-title"{{ if $english }} data-en="{{ $article.Params.title_en }}"{{ end }}>{{ index (split $article.Title "|") 0 }}</h2>{{ end }}
       <div class="meta">{{ partial "report-label.html" $article }}<time datetime="{{ $article.Date.Format "2006-01-02" }}">{{ $article.Date.Format "2006-01-02" }}</time>
         {{ if $article.Params.robotsNoIndex }}<span class="meta-label" data-en="Preview · not a scheduled brief">預覽 · 非定時早晚報</span>{{ else if not .page.IsPage }}<span class="meta-label" data-en="Latest report">最新報告</span>{{ end }}
       </div>
@@ -40,6 +41,10 @@
       </div>
     {{ end }}
     </header>
-    <article class="prose" lang="zh-Hant">{{ $body }}</article>
+    {{ if not $english }}<p class="translation-note" lang="en" data-english-fallback hidden>This report is available in Traditional Chinese only.</p>{{ end }}
+    <article class="prose" lang="zh-Hant"{{ if $english }} data-article-zh{{ end }}>{{ $body }}</article>
+    {{ if $english }}
+    <article class="prose" lang="en" data-article-en hidden>{{ $article.RenderString (dict "display" "block") $article.Params.body_en }}</article>
+    {{ end }}
   </section>
 </div>
