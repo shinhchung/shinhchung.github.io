@@ -2,6 +2,6 @@
 <li class="story-item" data-kind="{{ partial "report-type.html" $story }}">
   <a class="story-link" href="{{ $story.RelPermalink }}"{{ if .current }} aria-current="page"{{ end }}>
     <span class="story-topline">{{ partial "report-label.html" $story }}<time datetime="{{ $story.Date.Format "2006-01-02" }}">{{ $story.Date.Format "2006-01-02" }}</time></span>
-    <span class="story-name">{{ index (split $story.Title "|") 0 }}</span>
+    <span class="story-name"{{ if and $story.Params.title_en $story.Params.body_en }} data-en="{{ $story.Params.title_en }}"{{ end }}>{{ index (split $story.Title "|") 0 }}</span>
   </a>
 </li>
