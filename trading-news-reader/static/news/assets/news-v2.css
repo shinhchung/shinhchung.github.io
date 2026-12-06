@@ -71,3 +71,13 @@ time,#results,.meta-label{color:var(--muted);font:.75rem/1.6 var(--mono)}
  .story-list{max-height:clamp(145px,31vh,220px)}
  .list-head{padding-block:12px 9px}
 }
+
+/* Browse the archive without expanding every report by default. */
+.archive-year[hidden],.archive-month[hidden]{display:none!important}
+.archive-year>summary,.archive-month>summary{cursor:pointer;min-height:44px;padding:11px 13px;border-bottom:1px solid var(--edge);color:var(--ink);font-size:.88rem;font-weight:650;overflow-wrap:anywhere}
+.archive-year>summary{background:#17283d}
+.archive-month>summary{padding-inline-start:24px;background:#112137;color:var(--soft)}
+.archive-year>summary:hover,.archive-month>summary:hover{background:#1c334b}
+.archive-year>summary:focus-visible,.archive-month>summary:focus-visible{outline-offset:-4px}
+.archive-entries{list-style:none;margin:0;padding:0}
+.archive-month .story-link{padding-inline-start:24px}

@@ -1,4 +1,4 @@
 {{ define "main" }}
-{{ $stories := ((.Site.GetPage "/news").RegularPages.ByDate.Reverse) }}
+{{ $stories := partial "story-order.html" (.Site.GetPage "/news").RegularPages }}
 {{ partial "news-reader.html" (dict "page" . "article" . "stories" $stories) }}
 {{ end }}

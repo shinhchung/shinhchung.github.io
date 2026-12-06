@@ -14,14 +14,14 @@
       <label class="search"><span aria-hidden="true">⌕</span><input id="find" type="search" aria-label="搜尋新聞" placeholder="搜尋標題或日期" autocomplete="off"></label>
       <div class="filters" role="group" aria-label="Report type"><button data-filter="all" aria-pressed="true" data-en="All">全部</button><button data-filter="morning" aria-pressed="false" data-en="Morning">晨報</button><button data-filter="evening" aria-pressed="false" data-en="Evening">晚報</button></div>
     </div>
-    <ul class="story-list" id="stories" aria-labelledby="story-list-title">
+    <div class="story-list" id="stories" role="group" aria-labelledby="story-list-title">
       {{ if $article.Params.robotsNoIndex }}
-        {{ partial "news-row.html" (dict "story" $article "current" true "demo" true) }}
+        <ul class="archive-entries">
+          {{ partial "news-row.html" (dict "story" $article "current" true "demo" true) }}
+        </ul>
       {{ end }}
-      {{ range .stories }}
-        {{ partial "news-row.html" (dict "story" . "current" (eq .RelPermalink $article.RelPermalink)) }}
-      {{ end }}
-    </ul>
+      {{ partial "news-archive.html" (dict "stories" .stories "article" $article) }}
+    </div>
     <p id="empty" class="empty-list" hidden data-en="No results. Try another keyword.">搵唔到符合嘅新聞。</p>
   </aside>
   <section class="reader" id="reader" aria-labelledby="article-title">

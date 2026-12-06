@@ -6,6 +6,8 @@
   const filters = [...document.querySelectorAll('[data-filter]')];
   const rows = [...document.querySelectorAll('.story-item')].map(el => [el, el.textContent.toLocaleLowerCase()]);
   const count = document.querySelector('#results'), empty = document.querySelector('#empty'), list = document.querySelector('#stories');
+  const groups = [...list.querySelectorAll('.archive-year, .archive-month')];
+  let unfilteredOpen = null;
   let language = 'zh', type = 'all';
   try { if (localStorage.getItem('qb.news.ui.language') === 'en') language = 'en'; } catch {}
   try {
@@ -18,11 +20,26 @@
   } catch {}
   function refresh() {
     const term = input.value.trim().toLocaleLowerCase();
+    const isFiltering = term !== '' || type !== 'all';
+    if (isFiltering && !unfilteredOpen) unfilteredOpen = new Map(groups.map(group => [group, group.open]));
     let matched = 0;
     for (const [el, words] of rows) {
       const found = (type === 'all' || el.dataset.kind === type) && words.includes(term);
       el.hidden = !found;
       if (found) matched++;
+    }
+    if (isFiltering) {
+      for (const group of groups) {
+        const hasResults = Boolean(group.querySelector('.story-item:not([hidden])'));
+        group.hidden = !hasResults;
+        group.open = hasResults;
+      }
+    } else if (unfilteredOpen) {
+      for (const group of groups) {
+        group.hidden = false;
+        group.open = unfilteredOpen.get(group);
+      }
+      unfilteredOpen = null;
     }
     for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === type));
     empty.hidden = matched !== 0;
@@ -52,5 +69,5 @@
   });
   setLanguage();
   const current = list.querySelector('.story-item:not([hidden]) [aria-current="page"]');
-  if (current) list.scrollTop += Math.max(0, current.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2);
+  if (current?.getClientRects().length) list.scrollTop += Math.max(0, current.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2);
 })();
