@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "dot",
+  "snapshot_generated_at": "2026-12-09T23:02:59.560001+00:00",
+  "written_at": "2026-12-09T23:45:41.201Z",
+  "items": [
+    {
+      "kind": "flow",
+      "zh": "截至 12 月 8 日，14 隻追蹤 ETF 過去 5 個交易日，科技 ETF（XLK）估算淨流入最多（11.10 億美元），金融 ETF（XLF）淨流出最多（7.58 億美元）。",
+      "en": "Through Dec 8, among 14 tracked ETFs, technology (XLK) had the largest estimated five-session net inflow ($1.11B), and financials (XLF) the largest net outflow ($758M)."
+    },
+    {
+      "kind": "positioning",
+      "zh": "12 月 8 日，9 日 VIX（23.37）高過 VIX（21.83），反映市場對短期波幅嘅定價較高，唔代表預測升跌。",
+      "en": "On Dec 8, 9-day implied volatility (23.37) was above the VIX (21.83). That indicates higher near-term volatility pricing, not a directional forecast."
+    },
+    {
+      "kind": "data_quality",
+      "zh": "12 月 9 日 BTC／ETH 現貨 ETF 各只有 1 隻基金交數；突破數據亦只覆蓋 503 隻中 1 隻。兩者都未足以判斷整體方向。",
+      "en": "On Dec 9, only one fund each had reported BTC and ETH spot ETF flows, and breakout data covered 1 of 503 stocks. Neither sample supports a broad directional read."
+    }
+  ]
+}
