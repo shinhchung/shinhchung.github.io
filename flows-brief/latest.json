@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-09T23:02:59.560001+00:00",
-  "written_at": "2026-12-09T23:45:41.201Z",
+  "snapshot_generated_at": "2026-12-10T00:03:23.134528+00:00",
+  "written_at": "2026-12-10T00:52:52.485Z",
   "items": [
     {
       "kind": "flow",
@@ -11,13 +11,47 @@
     },
     {
       "kind": "positioning",
-      "zh": "12 月 8 日，9 日 VIX（23.37）高過 VIX（21.83），反映市場對短期波幅嘅定價較高，唔代表預測升跌。",
-      "en": "On Dec 8, 9-day implied volatility (23.37) was above the VIX (21.83). That indicates higher near-term volatility pricing, not a directional forecast."
+      "zh": "12 月 9 日，突破數據覆蓋 472／503 隻股票（93.8%）。58.9% 企喺 50 日均線之上，但 112 宗已到觀察期嘅突破入面，只有 18.8% 守得住。",
+      "en": "On Dec 9, the breakout dataset covered 472 of 503 stocks (93.8%). 58.9% were above their 50-day moving average, but only 18.8% of 112 breakouts that had reached the end of the review window held."
     },
     {
       "kind": "data_quality",
-      "zh": "12 月 9 日 BTC／ETH 現貨 ETF 各只有 1 隻基金交數；突破數據亦只覆蓋 503 隻中 1 隻。兩者都未足以判斷整體方向。",
-      "en": "On Dec 9, only one fund each had reported BTC and ETH spot ETF flows, and breakout data covered 1 of 503 stocks. Neither sample supports a broad directional read."
+      "zh": "12 月 9 日，美國現貨 BTC ETF 有 5／12 隻交數，ETH ETF 有 5／11 隻；兩邊都未齊，唔當係全日淨流向。",
+      "en": "On Dec 9, 5 of 12 U.S. spot BTC ETFs and 5 of 11 U.S. spot ETH ETFs had reported. Neither tally represents the full day’s net flow."
     }
-  ]
+  ],
+  "evidence": {
+    "etf_5_session": {
+      "as_of": "2026-12-08",
+      "count": 14,
+      "inflow": {
+        "XLK": 1109567528.35
+      },
+      "outflow": {
+        "XLF": -757806983.95
+      }
+    },
+    "breadth": {
+      "as_of": "2026-12-09",
+      "coverage_pct": 93.8,
+      "eligible": 472,
+      "universe_size": 503,
+      "above50_pct": 58.9,
+      "matured": 112,
+      "hold_rate_pct": 18.8
+    },
+    "crypto": {
+      "as_of": "2026-12-09",
+      "BTC": [
+        5,
+        12,
+        false
+      ],
+      "ETH": [
+        5,
+        11,
+        false
+      ]
+    }
+  }
 }
