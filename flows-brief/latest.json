@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-10T02:04:16.588609+00:00",
-  "written_at": "2026-12-10T02:53:01.702Z",
+  "snapshot_generated_at": "2026-12-10T05:05:23.922958+00:00",
+  "written_at": "2026-12-10T05:53:02.617Z",
   "items": [
     {
       "kind": "flow",
@@ -15,9 +15,9 @@
       "en": "On Dec 9, 58.9% of the 479 covered stocks were above their 50-day moving average. But only 18.8% of 112 breakouts that completed the observation window held."
     },
     {
-      "kind": "data_quality",
-      "zh": "12 月 9 日美國現貨 ETF 暫報：BTC 淨流入 1.162 億美元（10／12 隻已報），ETH 淨流出 1,380 萬美元（9／11 隻已報）。兩邊都未齊，唔係全日總數。",
-      "en": "Dec 9 U.S. spot ETF partial tallies: BTC $116.2M net inflow (10 of 12 funds reporting); ETH $13.8M net outflow (9 of 11). Neither is a full-day total."
+      "kind": "flow",
+      "zh": "12 月 9 日美國現貨 ETF 數據已齊：BTC 淨流入 1.771 億美元（12／12 隻），ETH 由暫報淨流出轉為淨流入 610 萬美元（11／11 隻）。",
+      "en": "Complete Dec 9 U.S. spot ETF tallies: BTC had $177.1M in net inflows (12 of 12 funds). ETH switched from a preliminary net outflow to a $6.1M net inflow (11 of 11 funds)."
     }
   ],
   "evidence": {
@@ -44,19 +44,19 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-09",
-        "reported": 10,
+        "reported": 12,
         "fund_count": 12,
-        "complete": false,
+        "complete": true,
         "reconciled": true,
-        "published_total_usd": 116200000
+        "published_total_usd": 177100000
       },
       "ETH": {
         "date": "2026-12-09",
-        "reported": 9,
+        "reported": 11,
         "fund_count": 11,
-        "complete": false,
+        "complete": true,
         "reconciled": true,
-        "published_total_usd": -13800000
+        "published_total_usd": 6100000
       }
     }
   }
