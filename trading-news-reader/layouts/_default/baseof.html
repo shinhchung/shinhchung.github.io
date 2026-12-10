@@ -3,12 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070d16">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-WP7qEDPMIxTkvrE6rPwrTgl5mDVytHOdUGrtSUVS6iA='; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>{{ .Title }} · Quantum Blazar</title>
 <link rel="canonical" href="{{ .Permalink }}">
 {{ if .Params.robotsNoIndex }}<meta name="robots" content="noindex,nofollow">{{ end }}
 <link rel="stylesheet" href="/news/assets/news-v2.css?v={{ readFile "static/news/assets/news-v2.css" | crypto.SHA256 }}">
 <script defer src="/news/assets/news-v2.js?v={{ readFile "static/news/assets/news-v2.js" | crypto.SHA256 }}"></script>
+<link rel="stylesheet" href="/static/qb-news-glass.20261210.css">
+<script defer src="/static/qb-news-glass.20261210.js"></script>
 </head><body>
 <a class="skip" href="#reader" data-en="Skip to content">跳到內容</a>
 <header class="top-bar focus-top-bar">
