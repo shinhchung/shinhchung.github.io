@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-10T00:03:23.134528+00:00",
-  "written_at": "2026-12-10T00:52:52.485Z",
+  "snapshot_generated_at": "2026-12-10T02:04:16.588609+00:00",
+  "written_at": "2026-12-10T02:53:01.702Z",
   "items": [
     {
       "kind": "flow",
@@ -11,13 +11,13 @@
     },
     {
       "kind": "positioning",
-      "zh": "12 月 9 日，突破數據覆蓋 472／503 隻股票（93.8%）。58.9% 企喺 50 日均線之上，但 112 宗已到觀察期嘅突破入面，只有 18.8% 守得住。",
-      "en": "On Dec 9, the breakout dataset covered 472 of 503 stocks (93.8%). 58.9% were above their 50-day moving average, but only 18.8% of 112 breakouts that had reached the end of the review window held."
+      "zh": "12 月 9 日，已覆蓋嘅 479 隻股票入面，58.9% 企喺 50 日均線之上。不過，112 宗已完成觀察嘅突破之中，只有 18.8% 守得住。",
+      "en": "On Dec 9, 58.9% of the 479 covered stocks were above their 50-day moving average. But only 18.8% of 112 breakouts that completed the observation window held."
     },
     {
       "kind": "data_quality",
-      "zh": "12 月 9 日，美國現貨 BTC ETF 有 5／12 隻交數，ETH ETF 有 5／11 隻；兩邊都未齊，唔當係全日淨流向。",
-      "en": "On Dec 9, 5 of 12 U.S. spot BTC ETFs and 5 of 11 U.S. spot ETH ETFs had reported. Neither tally represents the full day’s net flow."
+      "zh": "12 月 9 日美國現貨 ETF 暫報：BTC 淨流入 1.162 億美元（10／12 隻已報），ETH 淨流出 1,380 萬美元（9／11 隻已報）。兩邊都未齊，唔係全日總數。",
+      "en": "Dec 9 U.S. spot ETF partial tallies: BTC $116.2M net inflow (10 of 12 funds reporting); ETH $13.8M net outflow (9 of 11). Neither is a full-day total."
     }
   ],
   "evidence": {
@@ -33,25 +33,31 @@
     },
     "breadth": {
       "as_of": "2026-12-09",
-      "coverage_pct": 93.8,
-      "eligible": 472,
+      "status": "partial",
+      "eligible": 479,
       "universe_size": 503,
+      "coverage_pct": 95.2,
       "above50_pct": 58.9,
       "matured": 112,
       "hold_rate_pct": 18.8
     },
     "crypto": {
-      "as_of": "2026-12-09",
-      "BTC": [
-        5,
-        12,
-        false
-      ],
-      "ETH": [
-        5,
-        11,
-        false
-      ]
+      "BTC": {
+        "date": "2026-12-09",
+        "reported": 10,
+        "fund_count": 12,
+        "complete": false,
+        "reconciled": true,
+        "published_total_usd": 116200000
+      },
+      "ETH": {
+        "date": "2026-12-09",
+        "reported": 9,
+        "fund_count": 11,
+        "complete": false,
+        "reconciled": true,
+        "published_total_usd": -13800000
+      }
     }
   }
 }
