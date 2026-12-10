@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-10T05:05:23.922958+00:00",
-  "written_at": "2026-12-10T05:53:02.617Z",
+  "snapshot_generated_at": "2026-12-10T06:05:48.423425+00:00",
+  "written_at": "2026-12-10T06:53:01.163Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 8 日，14 隻追蹤 ETF 過去 5 個交易日，科技 ETF（XLK）估算淨流入最多（11.10 億美元），金融 ETF（XLF）淨流出最多（7.58 億美元）。",
-      "en": "Through Dec 8, among 14 tracked ETFs, technology (XLK) had the largest estimated five-session net inflow ($1.11B), and financials (XLF) the largest net outflow ($758M)."
+      "zh": "截至 12 月 9 日，12 隻同日更新嘅追蹤 ETF 過去 5 個交易日，科技（XLK）估算淨流入最多（8.49 億美元），非必需消費（XLY）淨流出最多（5.31 億美元）。",
+      "en": "Through Dec 9, among 12 tracked ETFs with data through that date, technology (XLK) had the largest estimated five-session net inflow ($849M), and consumer discretionary (XLY) had the largest net outflow ($531M)."
     },
     {
       "kind": "positioning",
@@ -22,13 +22,13 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-08",
-      "count": 14,
+      "as_of": "2026-12-09",
+      "count": 12,
       "inflow": {
-        "XLK": 1109567528.35
+        "XLK": 848764635.65
       },
       "outflow": {
-        "XLF": -757806983.95
+        "XLY": -530728532.7
       }
     },
     "breadth": {
