@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-11T02:13:45.651632+00:00",
-  "written_at": "2026-12-11T02:52:54.900Z",
+  "snapshot_generated_at": "2026-12-11T06:15:21.152729+00:00",
+  "written_at": "2026-12-11T06:53:12.014Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 9 日，14 隻同日更新嘅追蹤 ETF 喺過去 5 個交易日，標普 500 ETF（SPY）估算淨流出最多（67.99 億美元）；科技 ETF（XLK）淨流入最多（8.49 億美元）。",
-      "en": "Through Dec 9, among 14 tracked ETFs with comparable five-session data, the S&P 500 ETF (SPY) had the largest estimated net outflow ($6.80B), while the technology ETF (XLK) had the largest net inflow ($849M)."
+      "zh": "截至 12 月 10 日，14 隻同日更新嘅追蹤 ETF 喺過去 5 個交易日，SPY 估算淨流出最多（109.17 億美元），科技 ETF XLK 估算淨流入最多（6.28 億美元）。",
+      "en": "Through Dec 10, among 14 tracked ETFs with comparable five-session data, SPY had the largest estimated net outflow ($10.92B), while technology ETF XLK had the largest estimated net inflow ($628M)."
     },
     {
       "kind": "positioning",
@@ -22,13 +22,13 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "count": 14,
       "inflow": {
-        "XLK": 848764635.65
+        "XLK": 628339456.3
       },
       "outflow": {
-        "SPY": -6798617237.65
+        "SPY": -10916927077.35
       }
     },
     "breadth": {
