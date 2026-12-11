@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-11T10:16:48.290394+00:00",
-  "written_at": "2026-12-11T10:52:54.276Z",
+  "snapshot_generated_at": "2026-12-11T15:18:44.711842+00:00",
+  "written_at": "2026-12-11T15:52:51.657Z",
   "items": [
     {
       "kind": "flow",
@@ -11,8 +11,8 @@
     },
     {
       "kind": "positioning",
-      "zh": "12 月 10 日暫報覆蓋 479／503 隻股票（95.2%）；已覆蓋股票有 42.6% 喺 50 日均線之上，低過 12 月 9 日嘅 58.6%（當日覆蓋 495 隻）。122 宗完成觀察嘅突破入面，19.7% 守得住。",
-      "en": "Dec 10 preliminary breadth covers 479 of 503 stocks (95.2%). Of those covered, 42.6% were above their 50-day average versus 58.6% on Dec 9 (495 stocks covered). Of 122 breakouts that completed the observation window, 19.7% held."
+      "zh": "12 月 10 日暫報覆蓋 483／503 隻股票（96.0%）；當中 42.7% 喺 50 日均線之上，低過 12 月 9 日嘅 58.6%（當日覆蓋 495 隻）。123 宗完成觀察嘅突破入面，20.3% 守得住。",
+      "en": "Dec 10 preliminary breadth covers 483 of 503 stocks (96.0%). Of those covered, 42.7% were above their 50-day average versus 58.6% on Dec 9 (495 stocks covered). Of 123 breakouts that completed the observation window, 20.3% held."
     },
     {
       "kind": "flow",
@@ -34,12 +34,12 @@
     "breadth": {
       "as_of": "2026-12-10",
       "status": "partial",
-      "eligible": 479,
+      "eligible": 483,
       "universe_size": 503,
-      "coverage_pct": 95.2,
-      "above50_pct": 42.6,
-      "matured": 122,
-      "hold_rate_pct": 19.7
+      "coverage_pct": 96,
+      "above50_pct": 42.7,
+      "matured": 123,
+      "hold_rate_pct": 20.3
     },
     "crypto": {
       "BTC": {
