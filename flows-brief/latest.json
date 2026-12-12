@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-12T00:22:08.906124+00:00",
-  "written_at": "2026-12-12T00:52:52.091Z",
+  "snapshot_generated_at": "2026-12-12T01:22:27.078776+00:00",
+  "written_at": "2026-12-12T01:52:49.007Z",
   "items": [
     {
       "kind": "flow",
@@ -16,8 +16,8 @@
     },
     {
       "kind": "data_quality",
-      "zh": "12 月 11 日美國現貨 ETF 暫報：BTC 已交數嘅 4／12 隻合計淨流量為零；ETH 已交數嘅 4／11 隻合計淨流出 290 萬美元。兩組都唔係全日總額。",
-      "en": "Dec 11 preliminary U.S. spot ETF flows: the 4 of 12 BTC funds that reported had zero combined net flow; the 4 of 11 ETH funds that reported had $2.9M in combined net outflows. Neither is a full-day tally."
+      "zh": "12 月 11 日美國現貨 ETF 暫報：BTC 已交數嘅 7／12 隻合計淨流量為零；ETH 已交數嘅 6／11 隻合計淨流出 290 萬美元。兩組都唔係全日總額。",
+      "en": "Dec 11 preliminary U.S. spot ETF flows: the 7 of 12 BTC funds that reported had zero combined net flow; the 6 of 11 ETH funds that reported had $2.9M in combined net outflows. Neither is a full-day tally."
     }
   ],
   "evidence": {
@@ -44,7 +44,7 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-11",
-        "reported": 4,
+        "reported": 7,
         "fund_count": 12,
         "complete": false,
         "reconciled": true,
@@ -52,7 +52,7 @@
       },
       "ETH": {
         "date": "2026-12-11",
-        "reported": 4,
+        "reported": 6,
         "fund_count": 11,
         "complete": false,
         "reconciled": true,
