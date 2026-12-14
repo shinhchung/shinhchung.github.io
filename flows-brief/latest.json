@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-14T14:44:32.916324+00:00",
-  "written_at": "2026-12-14T14:53:13.831Z",
+  "snapshot_generated_at": "2026-12-14T21:47:22.492397+00:00",
+  "written_at": "2026-12-14T21:52:47.933Z",
   "items": [
     {
       "kind": "flow",
@@ -11,13 +11,13 @@
     },
     {
       "kind": "positioning",
-      "zh": "12 月 11 日暫報覆蓋 483／503 隻股票（96.0%），當中 41.4% 喺 50 日均線之上，仍不足一半。128 宗完成觀察嘅突破入面，19.5% 守得住。",
-      "en": "Dec 11 preliminary breadth covers 483 of 503 stocks (96.0%). Just 41.4% of covered stocks were above their 50-day moving average. Of 128 breakouts that completed the observation window, 19.5% held."
+      "zh": "12 月 14 日暫報覆蓋 424／503 隻股票（84.3%）。當中 34.0% 喺 50 日均線之上；110 宗完成觀察嘅突破入面，20.9% 守得住。",
+      "en": "Dec 14 preliminary breadth covers 424 of 503 stocks (84.3%). Of the covered stocks, 34.0% were above their 50-day moving average. Of 110 breakouts that completed the observation window, 20.9% held."
     },
     {
-      "kind": "flow",
-      "zh": "12 月 11 日美國現貨 ETF 數據已齊：BTC 淨流出 1.972 億美元（12／12 隻）；ETH 淨流出 300 萬美元（11／11 隻），較暫報嘅 4,590 萬美元少。",
-      "en": "Complete Dec 11 U.S. spot ETF tallies: BTC had $197.2M in net outflows (12 of 12 funds); ETH had $3.0M in net outflows (11 of 11 funds), down from $45.9M in the partial tally."
+      "kind": "data_quality",
+      "zh": "12 月 14 日美國現貨 ETF 未有基金回報：BTC 0／12、ETH 0／11，唔代表零流量。最近完整數據係 12 月 11 日：BTC 淨流出 1.972 億美元，ETH 淨流出 300 萬美元。",
+      "en": "No U.S. spot ETF funds had reported for Dec 14: BTC 0 of 12, ETH 0 of 11. That does not mean zero flows. The latest complete tallies, for Dec 11, showed net outflows of $197.2M for BTC and $3.0M for ETH."
     }
   ],
   "evidence": {
@@ -32,31 +32,31 @@
       }
     },
     "breadth": {
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "status": "partial",
-      "eligible": 483,
+      "eligible": 424,
       "universe_size": 503,
-      "coverage_pct": 96,
-      "above50_pct": 41.4,
-      "matured": 128,
-      "hold_rate_pct": 19.5
+      "coverage_pct": 84.3,
+      "above50_pct": 34,
+      "matured": 110,
+      "hold_rate_pct": 20.9
     },
     "crypto": {
       "BTC": {
-        "date": "2026-12-11",
-        "reported": 12,
+        "date": "2026-12-14",
+        "reported": 0,
         "fund_count": 12,
-        "complete": true,
+        "complete": false,
         "reconciled": true,
-        "published_total_usd": -197200000
+        "published_total_usd": null
       },
       "ETH": {
-        "date": "2026-12-11",
-        "reported": 11,
+        "date": "2026-12-14",
+        "reported": 0,
         "fund_count": 11,
-        "complete": true,
+        "complete": false,
         "reconciled": true,
-        "published_total_usd": -3000000
+        "published_total_usd": null
       }
     },
     "crypto_last_complete": {
