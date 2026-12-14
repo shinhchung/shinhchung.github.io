@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-12T05:23:56.789052+00:00",
-  "written_at": "2026-12-12T05:52:57.125Z",
+  "snapshot_generated_at": "2026-12-14T06:41:37.075993+00:00",
+  "written_at": "2026-12-14T06:52:51.400Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 10 日，14 隻同日更新嘅追蹤 ETF 喺過去 5 個交易日，SPY 估算淨流出最多（109.17 億美元），科技 ETF XLK 估算淨流入最多（6.28 億美元）。",
-      "en": "Through Dec 10, among 14 tracked ETFs with comparable five-session data, SPY had the largest estimated net outflow ($10.92B), while technology ETF XLK had the largest estimated net inflow ($628M)."
+      "zh": "截至 12 月 11 日，14 隻同日更新嘅追蹤 ETF 入面，過去 5 個交易日 SPY 估算淨流出最多（約 114 億美元），地區銀行 ETF KRE 估算淨流入最多（約 3.50 億美元）。",
+      "en": "Through Dec 11, among 14 tracked ETFs with comparable five-session data, SPY had the largest estimated net outflow ($11.40B), while regional bank ETF KRE had the largest estimated net inflow ($350M)."
     },
     {
       "kind": "positioning",
@@ -22,13 +22,13 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-11",
       "count": 14,
       "inflow": {
-        "XLK": 628339456.3
+        "KRE": 350406770.7
       },
       "outflow": {
-        "SPY": -10916927077.35
+        "SPY": -11398897224.75
       }
     },
     "breadth": {
