@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-15T06:50:46.314699+00:00",
-  "written_at": "2026-12-15T06:52:59.114Z",
+  "snapshot_generated_at": "2026-12-15T07:51:10.175307+00:00",
+  "written_at": "2026-12-15T07:52:57.791Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 14 日，13 隻同日更新嘅追蹤 ETF 入面，過去 5 個交易日金融 ETF XLF 估算淨流出最多（約 6.90 億美元），能源 ETF XLE 估算淨流入最多（約 7,000 萬美元）。SPY 未更新，唔計入排名。",
-      "en": "Through Dec 14, among 13 tracked ETFs with comparable five-session data, financials ETF XLF had the largest estimated net outflow ($690M) and energy ETF XLE had the largest estimated net inflow ($70M). SPY was excluded because its data was still dated Dec 11."
+      "zh": "截至 12 月 14 日，全部 14 隻追蹤 ETF 已更新至同一日。過去 5 個交易日，SPY 估算淨流出最多（約 168.59 億美元），能源 ETF XLE 估算淨流入最多（約 7,000 萬美元）。",
+      "en": "Through Dec 14, all 14 tracked ETFs had comparable five-session data. SPY had the largest estimated net outflow ($16.86B), while energy ETF XLE had the largest estimated net inflow ($70M)."
     },
     {
       "kind": "positioning",
@@ -23,12 +23,12 @@
   "evidence": {
     "etf_5_session": {
       "as_of": "2026-12-14",
-      "count": 13,
+      "count": 14,
       "inflow": {
         "XLE": 69969472.25
       },
       "outflow": {
-        "XLF": -689700709.25
+        "SPY": -16859281760.75
       }
     },
     "breadth": {
