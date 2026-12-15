@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-15T04:50:00.907002+00:00",
-  "written_at": "2026-12-15T04:52:52.635Z",
+  "snapshot_generated_at": "2026-12-15T05:50:25.185402+00:00",
+  "written_at": "2026-12-15T05:53:21.990Z",
   "items": [
     {
       "kind": "flow",
@@ -15,9 +15,9 @@
       "en": "Dec 14 preliminary breadth covers 479 of 503 stocks (95.2%). Only 35.3% of covered stocks were above their 50-day moving average. Of 127 breakouts that completed the observation window, 21.3% held."
     },
     {
-      "kind": "data_quality",
-      "zh": "12 月 14 日美國現貨 ETF 暫報：已回報嘅基金合計，BTC 淨流出 1.351 億美元（10／12 隻），ETH 淨流出 3,690 萬美元（9／11 隻）。兩組都未齊，唔係全日總數。",
-      "en": "Dec 14 U.S. spot ETF partial tallies: reporting funds showed net outflows of $135.1M for BTC (10 of 12 funds) and $36.9M for ETH (9 of 11). Neither figure is a full-day total."
+      "kind": "flow",
+      "zh": "12 月 14 日美國現貨 ETF：ETH 數據已齊（11／11 隻），淨流出 4,650 萬美元。BTC 暫報淨流出 2.89 億美元（11／12 隻），仲差一隻基金，未係全日總數。",
+      "en": "Dec 14 U.S. spot ETF flows: ETH had $46.5M in net outflows with all 11 funds reported. BTC showed $289.0M in net outflows with 11 of 12 funds reported; its full-day total is still pending."
     }
   ],
   "evidence": {
@@ -44,19 +44,19 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-14",
-        "reported": 10,
+        "reported": 11,
         "fund_count": 12,
         "complete": false,
         "reconciled": true,
-        "published_total_usd": -135100000
+        "published_total_usd": -289000000
       },
       "ETH": {
         "date": "2026-12-14",
-        "reported": 9,
+        "reported": 11,
         "fund_count": 11,
-        "complete": false,
+        "complete": true,
         "reconciled": true,
-        "published_total_usd": -36900000
+        "published_total_usd": -46500000
       }
     },
     "crypto_last_complete": {
@@ -69,12 +69,12 @@
         "published_total_usd": -197200000
       },
       "ETH": {
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "reported": 11,
         "fund_count": 11,
         "complete": true,
         "reconciled": true,
-        "published_total_usd": -3000000
+        "published_total_usd": -46500000
       }
     }
   }
