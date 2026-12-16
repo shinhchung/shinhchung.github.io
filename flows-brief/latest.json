@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-16T05:59:57.525188+00:00",
-  "written_at": "2026-12-16T06:52:43.100Z",
+  "snapshot_generated_at": "2026-12-16T07:00:25.888690+00:00",
+  "written_at": "2026-12-16T07:52:46.731Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 14 日，全部 14 隻追蹤 ETF 已更新至同一日。過去 5 個交易日，SPY 估算淨流出最多（約 168.59 億美元），能源 ETF XLE 估算淨流入最多（約 7,000 萬美元）。",
-      "en": "Through Dec 14, all 14 tracked ETFs had comparable five-session data. SPY had the largest estimated net outflow ($16.86B), while energy ETF XLE had the largest estimated net inflow ($70M)."
+      "zh": "截至 12 月 15 日，14 隻追蹤 ETF 有同一日嘅五個交易日數據。SPY 估算淨流出最多（約 130.57 億美元）；房地產 ETF XLRE 係唯一錄得估算淨流入嘅一隻（約 3.11 億美元）。",
+      "en": "Through Dec 15, all 14 tracked ETFs had comparable five-session data. SPY had the largest estimated net outflow ($13.06B). Real estate ETF XLRE was the only one with an estimated net inflow ($311.1M)."
     },
     {
       "kind": "positioning",
@@ -22,13 +22,13 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "count": 14,
       "inflow": {
-        "XLE": 69969472.25
+        "XLRE": 311090516.15
       },
       "outflow": {
-        "SPY": -16859281760.75
+        "SPY": -13057256113.05
       }
     },
     "breadth": {
