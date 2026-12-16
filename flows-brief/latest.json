@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-15T23:57:31.588967+00:00",
-  "written_at": "2026-12-16T00:52:50.743Z",
+  "snapshot_generated_at": "2026-12-16T00:57:56.477578+00:00",
+  "written_at": "2026-12-16T01:52:42.555Z",
   "items": [
     {
       "kind": "flow",
@@ -16,8 +16,8 @@
     },
     {
       "kind": "data_quality",
-      "zh": "12 月 15 日美國現貨 ETF 只收到部分基金數據：BTC 3／12，ETH 4／11。仲未能判斷全體係淨流入定流出，未交數唔當零。",
-      "en": "Dec 15 U.S. spot ETF reporting is partial: 3 of 12 BTC funds and 4 of 11 ETH funds. Net flow across all funds is not yet known; missing reports are not counted as zero."
+      "zh": "12 月 15 日美國現貨 ETF 只收到部分基金數據：BTC 4／12，ETH 5／11。仲未能判斷全體係淨流入定流出，未交數唔當零。",
+      "en": "Dec 15 U.S. spot ETF reporting is partial: 4 of 12 BTC funds and 5 of 11 ETH funds. Net flow across all funds is not yet known; missing reports are not counted as zero."
     }
   ],
   "evidence": {
@@ -44,7 +44,7 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-15",
-        "reported": 3,
+        "reported": 4,
         "fund_count": 12,
         "complete": false,
         "reconciled": true,
@@ -52,7 +52,7 @@
       },
       "ETH": {
         "date": "2026-12-15",
-        "reported": 4,
+        "reported": 5,
         "fund_count": 11,
         "complete": false,
         "reconciled": true,
