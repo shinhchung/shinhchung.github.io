@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-17T05:09:11.880316+00:00",
-  "written_at": "2026-12-17T05:52:50.804Z",
+  "snapshot_generated_at": "2026-12-17T07:10:05.208400+00:00",
+  "written_at": "2026-12-17T07:52:55.514Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 15 日，14 隻追蹤 ETF 有同一日嘅五個交易日數據。SPY 估算淨流出最多（約 130.57 億美元）；房地產 ETF XLRE 係唯一錄得估算淨流入嘅一隻（約 3.11 億美元）。",
-      "en": "Through Dec 15, all 14 tracked ETFs had comparable five-session data. SPY had the largest estimated net outflow ($13.06B). Real estate ETF XLRE was the only one with an estimated net inflow ($311.1M)."
+      "zh": "截至 12 月 16 日，14 隻追蹤 ETF 嘅五個交易日估算資金流：SPY 淨流出最多（約 133.41 億美元）；地區銀行 ETF KRE 係唯一錄得淨流入嘅一隻（約 3.58 億美元）。",
+      "en": "Over the five trading sessions through Dec 16, SPY had the largest estimated net outflow ($13.34B) among 14 tracked ETFs. Regional bank ETF KRE was the only one with an estimated net inflow ($358.0M)."
     },
     {
       "kind": "positioning",
@@ -22,13 +22,13 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "count": 14,
       "inflow": {
-        "XLRE": 311090516.15
+        "KRE": 357971608.25
       },
       "outflow": {
-        "SPY": -13057256113.05
+        "SPY": -13341003338.55
       }
     },
     "breadth": {
