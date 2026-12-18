@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-17T22:16:16.628149+00:00",
-  "written_at": "2026-12-17T22:54:12.048Z",
+  "snapshot_generated_at": "2026-12-18T00:17:09.755054+00:00",
+  "written_at": "2026-12-18T00:52:47.331Z",
   "items": [
     {
       "kind": "flow",
@@ -15,9 +15,9 @@
       "en": "Dec 17 preliminary breadth covers 479 of 503 stocks (95.2%); 35.3% were above their 50-day moving average. Of 128 breakouts that completed the observation window, 20.3% held."
     },
     {
-      "kind": "data_quality",
-      "zh": "12 月 17 日美國現貨加密貨幣 ETF 仲未有基金報數：BTC 0／12、ETH 0／11。未有當日淨流入或流出數字，唔代表淨流量係零。",
-      "en": "No Dec 17 U.S. spot crypto ETF fund reports are available yet: BTC 0 of 12, ETH 0 of 11. The day's net flows are unavailable, not zero."
+      "kind": "flow",
+      "zh": "12 月 17 日美國現貨 ETF 暫報：BTC 已報 2／12 隻，合計淨流出 1,510 萬美元；ETH 已報 2／11 隻，兩隻合計淨流量為零。兩組都未齊數，唔係全日總額。",
+      "en": "Dec 17 U.S. spot ETF preliminary figures: 2 of 12 BTC funds reported a combined $15.1M net outflow; 2 of 11 ETH funds reported a combined $0 net flow. Neither subtotal represents the full day."
     }
   ],
   "evidence": {
@@ -44,19 +44,19 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-17",
-        "reported": 0,
+        "reported": 2,
         "fund_count": 12,
         "complete": false,
         "reconciled": true,
-        "published_total_usd": null
+        "published_total_usd": -15100000
       },
       "ETH": {
         "date": "2026-12-17",
-        "reported": 0,
+        "reported": 2,
         "fund_count": 11,
         "complete": false,
         "reconciled": true,
-        "published_total_usd": null
+        "published_total_usd": 0
       }
     },
     "crypto_last_complete": {
