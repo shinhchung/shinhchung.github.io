@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-18T02:18:10.351499+00:00",
-  "written_at": "2026-12-18T02:52:43.481Z",
+  "snapshot_generated_at": "2026-12-18T05:19:25.329432+00:00",
+  "written_at": "2026-12-18T05:52:45.581Z",
   "items": [
     {
       "kind": "flow",
@@ -16,8 +16,8 @@
     },
     {
       "kind": "flow",
-      "zh": "12 月 17 日美國現貨 ETF 暫報：BTC 已報 10／12 隻，合計淨流出 5,300 萬美元；ETH 已報 9／11 隻，合計淨流入 70 萬美元。兩組各有兩隻未報數。",
-      "en": "Dec 17 U.S. spot ETF preliminary figures: 10 of 12 BTC funds reported a combined $53.0M net outflow; 9 of 11 ETH funds reported a combined $0.7M net inflow. Two funds in each group have yet to report."
+      "zh": "12 月 17 日美國現貨 ETF 已齊數：BTC 12／12 隻合計淨流出 8,940 萬美元；ETH 11／11 隻合計淨流入 4,920 萬美元。",
+      "en": "Dec 17 U.S. spot ETF reports are complete: all 12 BTC funds recorded a combined $89.4M net outflow, while all 11 ETH funds recorded a combined $49.2M net inflow."
     }
   ],
   "evidence": {
@@ -44,37 +44,37 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-17",
-        "reported": 10,
-        "fund_count": 12,
-        "complete": false,
-        "reconciled": true,
-        "published_total_usd": -53000000
-      },
-      "ETH": {
-        "date": "2026-12-17",
-        "reported": 9,
-        "fund_count": 11,
-        "complete": false,
-        "reconciled": true,
-        "published_total_usd": 700000
-      }
-    },
-    "crypto_last_complete": {
-      "BTC": {
-        "date": "2026-12-16",
         "reported": 12,
         "fund_count": 12,
         "complete": true,
         "reconciled": true,
-        "published_total_usd": -281600000
+        "published_total_usd": -89400000
       },
       "ETH": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "reported": 11,
         "fund_count": 11,
         "complete": true,
         "reconciled": true,
-        "published_total_usd": -12000000
+        "published_total_usd": 49200000
+      }
+    },
+    "crypto_last_complete": {
+      "BTC": {
+        "date": "2026-12-17",
+        "reported": 12,
+        "fund_count": 12,
+        "complete": true,
+        "reconciled": true,
+        "published_total_usd": -89400000
+      },
+      "ETH": {
+        "date": "2026-12-17",
+        "reported": 11,
+        "fund_count": 11,
+        "complete": true,
+        "reconciled": true,
+        "published_total_usd": 49200000
       }
     }
   }
