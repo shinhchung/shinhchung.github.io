@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-18T22:26:33.573284+00:00",
-  "written_at": "2026-12-18T22:52:37.566Z",
+  "snapshot_generated_at": "2026-12-19T00:27:25.188758+00:00",
+  "written_at": "2026-12-19T00:52:40.230Z",
   "items": [
     {
       "kind": "flow",
@@ -15,9 +15,9 @@
       "en": "Dec 18 preliminary breadth covers 479 of 503 stocks (95.2%); 41.3% were above their 50-day moving average. Of 127 breakouts that completed the observation window, 20.5% held."
     },
     {
-      "kind": "flow",
-      "zh": "12 月 18 日美國 BTC 同 ETH 現貨 ETF 暫未報數。上一個齊數日係 12 月 17 日：BTC 合計淨流出 8,940 萬美元，ETH 合計淨流入 4,920 萬美元。",
-      "en": "No Dec 18 U.S. BTC or ETH spot ETF funds have reported yet. The last complete reports were Dec 17: BTC funds had $89.4M in combined net outflows and ETH funds had $49.2M in combined net inflows."
+      "kind": "data_quality",
+      "zh": "12 月 18 日美國現貨 ETF 只收到部分數據：BTC 4／12 隻、ETH 4／11 隻，未有完整總額。上一個齊數日係 12 月 17 日：BTC 淨流出 8,940 萬美元，ETH 淨流入 4,920 萬美元。",
+      "en": "Dec 18 U.S. spot ETF reporting is partial: 4 of 12 BTC funds and 4 of 11 ETH funds have reported. The last complete totals were Dec 17: $89.4M in BTC net outflows and $49.2M in ETH net inflows."
     }
   ],
   "evidence": {
@@ -44,7 +44,7 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-18",
-        "reported": 0,
+        "reported": 4,
         "fund_count": 12,
         "complete": false,
         "reconciled": true,
@@ -52,7 +52,7 @@
       },
       "ETH": {
         "date": "2026-12-18",
-        "reported": 0,
+        "reported": 4,
         "fund_count": 11,
         "complete": false,
         "reconciled": true,
