@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-19T05:29:23.159086+00:00",
-  "written_at": "2026-12-19T05:52:45.932Z",
+  "snapshot_generated_at": "2026-12-21T06:48:02.421218+00:00",
+  "written_at": "2026-12-21T06:52:48Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 17 日，14 隻追蹤 ETF 嘅五個交易日估算資金流：SPY 淨流出最多，約 160.72 億美元；地區銀行 ETF KRE 係唯一錄得淨流入嘅一隻，約 11.12 億美元。",
-      "en": "Over the five trading sessions through Dec 17, SPY had the largest estimated net outflow ($16.07B) among 14 tracked ETFs. Regional bank ETF KRE was the only one with an estimated net inflow ($1.11B)."
+      "zh": "截至 12 月 18 日嘅五個交易日，14 隻追蹤 ETF 入面，SPY 估算淨流出最多（56.22 億美元）；5 隻錄得淨流入，地區銀行 ETF KRE 最多（15.30 億美元）。",
+      "en": "Over the five trading sessions through Dec 18, SPY had the largest estimated net outflow ($5.62B) among 14 tracked ETFs. Five had net inflows, led by regional bank ETF KRE ($1.53B)."
     },
     {
       "kind": "positioning",
-      "zh": "12 月 18 日板塊廣度暫報覆蓋 479／503 隻股票（95.2%），當中 41.3% 高於 50 日均線。127 宗已完成觀察嘅突破入面，20.5% 守得住。",
-      "en": "Dec 18 preliminary breadth covers 479 of 503 stocks (95.2%); 41.3% were above their 50-day moving average. Of 127 breakouts that completed the observation window, 20.5% held."
+      "zh": "12 月 18 日板塊廣度暫報覆蓋 480／503 隻股票（95.4%），當中 41.2% 高於 50 日均線。127 宗已完成觀察嘅突破入面，20.5% 守得住。",
+      "en": "Dec 18 preliminary breadth covers 480 of 503 stocks (95.4%); 41.2% were above their 50-day moving average. Of 127 breakouts that completed the observation window, 20.5% held."
     },
     {
       "kind": "flow",
@@ -22,22 +22,26 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "count": 14,
       "inflow": {
-        "KRE": 1112242033
+        "KRE": 1529961604.5,
+        "XLV": 114945742,
+        "XLI": 91990797.05,
+        "XBI": 48695389.3,
+        "XLRE": 2425919.8
       },
       "outflow": {
-        "SPY": -16072261735.2
+        "SPY": -5621699222.8
       }
     },
     "breadth": {
       "as_of": "2026-12-18",
       "status": "partial",
-      "eligible": 479,
+      "eligible": 480,
       "universe_size": 503,
-      "coverage_pct": 95.2,
-      "above50_pct": 41.3,
+      "coverage_pct": 95.4,
+      "above50_pct": 41.2,
       "matured": 127,
       "hold_rate_pct": 20.5
     },
