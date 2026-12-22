@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-22T05:57:23.193749+00:00",
-  "written_at": "2026-12-22T06:52:50.837Z",
+  "snapshot_generated_at": "2026-12-22T06:57:47.375247+00:00",
+  "written_at": "2026-12-22T07:52:48.923Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 18 日嘅五個交易日，14 隻追蹤 ETF 入面，SPY 估算淨流出最多（56.22 億美元）；5 隻錄得淨流入，地區銀行 ETF KRE 最多（15.30 億美元）。",
-      "en": "Over the five trading sessions through Dec 18, SPY had the largest estimated net outflow ($5.62B) among 14 tracked ETFs. Five had net inflows, led by regional bank ETF KRE ($1.53B)."
+      "zh": "截至 12 月 21 日嘅五個交易日，14 隻追蹤 ETF 入面有 8 隻錄得估算淨流入。SPY 由上一個五日窗口淨流出 56.22 億美元，轉為淨流入 266.58 億美元，係今期最多；XLF 淨流出最多（8.47 億美元）。",
+      "en": "Over the five sessions through Dec 21, 8 of 14 tracked ETFs had estimated net inflows. SPY led at $26.66B, reversing a $5.62B outflow in the prior five-session window. XLF had the largest estimated net outflow ($847.5M)."
     },
     {
       "kind": "positioning",
@@ -22,17 +22,20 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-21",
       "count": 14,
       "inflow": {
-        "KRE": 1529961604.5,
-        "XLV": 114945742,
-        "XLI": 91990797.05,
-        "XBI": 48695389.3,
-        "XLRE": 2425919.8
+        "SPY": 26657617131.6,
+        "KRE": 1375963095.55,
+        "XBI": 392042714.53,
+        "XLRE": 151857701.4,
+        "XLY": 132630026.6,
+        "XLV": 79328866.6,
+        "XLC": 58024604.8,
+        "XLB": 44937902.85
       },
       "outflow": {
-        "SPY": -5621699222.8
+        "XLF": -847474987.35
       }
     },
     "breadth": {
