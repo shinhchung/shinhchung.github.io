@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-23T06:07:41.763058+00:00",
-  "written_at": "2026-12-23T06:52:40.882Z",
+  "snapshot_generated_at": "2026-12-23T07:08:13.070385+00:00",
+  "written_at": "2026-12-23T07:52:46.586Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 22 日嘅五個交易日，14 隻追蹤 ETF 中有 12 隻已更新，當中 7 隻錄得估算淨流入。SPY 淨流入 191.92 億美元，較上一個五日窗口 266.58 億美元收窄；XLE 淨流出 3.78 億美元。XLK、KRE 仍係 21 日數據，未計入比較。",
-      "en": "Five sessions through Dec 22: 12 of 14 tracked ETFs have updated; 7 of those had estimated net inflows. SPY inflows eased to $19.19B from $26.66B in the prior window. XLE led updated outflows ($378.2M). XLK and KRE still show Dec 21 data and are excluded."
+      "zh": "截至 12 月 22 日嘅五個交易日，14 隻追蹤 ETF 已全部更新，當中 8 隻錄得估算淨流入。SPY 淨流入 191.92 億美元，較上一個五日窗口 266.58 億美元收窄；KRE 淨流入 8.75 億美元，XLE 淨流出最多（3.78 億美元）。",
+      "en": "Five sessions through Dec 22: all 14 tracked ETFs have updated, with estimated net inflows in 8. SPY inflows eased to $19.19B from $26.66B in the prior window. KRE drew $874.9M; XLE had the largest estimated net outflow ($378.2M)."
     },
     {
       "kind": "positioning",
@@ -23,10 +23,10 @@
   "evidence": {
     "etf_5_session": {
       "as_of": "2026-12-22",
-      "count": 12,
-      "tracked_count": 14,
+      "count": 14,
       "inflow": {
         "SPY": 19191804303.9,
+        "KRE": 874944751.55,
         "XBI": 843556824.12,
         "XLV": 686375984.6,
         "XLC": 619712605.45,
@@ -36,15 +36,12 @@
       },
       "outflow": {
         "XLE": -378207334.2,
+        "XLK": -247116479.15,
         "XLU": -226473589.1,
         "XLRE": -134561439.9,
         "XLF": -122442319.85,
         "XLI": -23153155.95
-      },
-      "not_updated": [
-        "XLK",
-        "KRE"
-      ]
+      }
     },
     "breadth": {
       "as_of": "2026-12-22",
