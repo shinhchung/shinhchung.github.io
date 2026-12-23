@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-22T22:04:16.735649+00:00",
-  "written_at": "2026-12-22T22:52:40.350Z",
+  "snapshot_generated_at": "2026-12-23T00:05:08.994213+00:00",
+  "written_at": "2026-12-23T00:52:39.621Z",
   "items": [
     {
       "kind": "flow",
@@ -16,8 +16,8 @@
     },
     {
       "kind": "data_quality",
-      "zh": "12 月 22 日美國 BTC 同 ETH 現貨 ETF 尚未有基金回報，唔代表零流量。最近一次已核對嘅 12 月 21 日數據：BTC 淨流出 2.166 億美元，ETH 淨流入 2,660 萬美元。",
-      "en": "No U.S. spot BTC or ETH ETFs had reported for Dec 22; that does not mean zero flow. Latest reconciled figures (Dec 21): BTC $216.6M net outflow; ETH $26.6M net inflow."
+      "zh": "12 月 22 日美國現貨 ETF：BTC 已報 5／12 隻，ETH 已報 5／11 隻，未有完整總額。最近已核對嘅 12 月 21 日完整數據：BTC 淨流出 2.166 億美元，ETH 淨流入 2,660 萬美元。",
+      "en": "Dec 22 U.S. spot ETFs: 5 of 12 BTC funds and 5 of 11 ETH funds have reported, so totals are incomplete. Latest complete, reconciled data (Dec 21): BTC $216.6M net outflow; ETH $26.6M net inflow."
     }
   ],
   "evidence": {
@@ -51,14 +51,14 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-22",
-        "reported": 0,
+        "reported": 5,
         "fund_count": 12,
         "complete": false,
         "reconciled": true
       },
       "ETH": {
         "date": "2026-12-22",
-        "reported": 0,
+        "reported": 5,
         "fund_count": 11,
         "complete": false,
         "reconciled": true
