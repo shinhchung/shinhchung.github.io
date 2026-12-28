@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-25T05:26:44.097444+00:00",
-  "written_at": "2026-12-25T05:53:08.143Z",
+  "snapshot_generated_at": "2026-12-28T06:55:44.610522+00:00",
+  "written_at": "2026-12-28T07:52:50.676Z",
   "items": [
     {
       "kind": "flow",
-      "zh": "截至 12 月 23 日嘅五個交易日，14 隻追蹤 ETF 已全部更新，10 隻錄得估算淨流入。SPY 淨流入 188.28 億美元，較上一個五日窗口 191.92 億美元略為收窄；XBI 淨流入 7.50 億美元，XLF 淨流出最多（9.19 億美元）。",
-      "en": "Five sessions through Dec 23: all 14 tracked ETFs have updated, with estimated net inflows in 10. SPY inflows eased to $18.83B from $19.19B in the prior window. XBI drew $749.7M; XLF had the largest estimated net outflow ($919.4M)."
+      "zh": "截至 12 月 24 日嘅五個交易日，14 隻追蹤 ETF 已全部更新，10 隻錄得估算淨流入。SPY 淨流入由上一窗口 188.28 億美元增至 266.77 億美元；XLF 淨流出最多（15.58 億美元），KRE 亦淨流出 9.61 億美元。",
+      "en": "Five sessions through Dec 24: all 14 tracked ETFs have updated, with estimated net inflows in 10. SPY inflows increased from $18.83B in the prior window to $26.68B. XLF had the largest estimated net outflow ($1.56B), with KRE also seeing $960.6M in outflows."
     },
     {
       "kind": "positioning",
@@ -22,25 +22,25 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "count": 14,
       "inflow": {
-        "SPY": 18828260101.9,
-        "XBI": 749659403.23,
-        "XLY": 678773826.7,
-        "XLK": 624866196.45,
-        "XLV": 562490765.3,
-        "XLC": 497675131.4,
-        "XLP": 271427096.3,
-        "XLE": 254451293.8,
-        "XLRE": 195930522.7,
-        "XLB": 128880314.15
+        "SPY": 26677313024.4,
+        "XLV": 887054997.65,
+        "XLY": 872991378.55,
+        "XLK": 724427544.15,
+        "XBI": 519108949.98,
+        "XLC": 514343094.2,
+        "XLP": 452867379.65,
+        "XLE": 272730587.9,
+        "XLRE": 247984824.05,
+        "XLI": 48572665.45
       },
       "outflow": {
-        "XLF": -919373115.5,
-        "KRE": -304781515.3,
-        "XLI": -107449645.95,
-        "XLU": -82519134
+        "XLF": -1558318709.5,
+        "KRE": -960565039.35,
+        "XLB": -48363262.15,
+        "XLU": -2965765.5
       }
     },
     "breadth": {
