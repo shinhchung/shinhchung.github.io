@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-29T05:05:51.740841+00:00",
-  "written_at": "2026-12-29T05:52:44.353Z",
+  "snapshot_generated_at": "2026-12-29T07:06:51.686477+00:00",
+  "written_at": "2026-12-29T07:53:12.121Z",
   "items": [
     {
       "kind": "positioning",
@@ -11,8 +11,8 @@
     },
     {
       "kind": "flow",
-      "zh": "ETF資金流最新仍截至12月24日的五個交易日；14隻中10隻淨流入，SPY估算淨流入266.77億美元，XLF淨流出15.58億美元。尚未有12月28日更新。",
-      "en": "ETF flows remain dated five sessions through Dec 24: 10 of 14 tracked ETFs had estimated inflows. SPY saw $26.68B of inflows and XLF $1.56B of outflows. Dec 28 data has not yet updated."
+      "zh": "截至12月28日的五個交易日，14隻ETF中10隻錄得估算淨流入；SPY淨流入218.85億美元、XLF淨流出13.80億美元、KRE淨流出9.36億美元。",
+      "en": "Over the five sessions through Dec 28, 10 of 14 tracked ETFs had estimated net inflows. SPY recorded $21.88B in net inflows; XLF and KRE recorded $1.38B and $935.7M in net outflows, respectively."
     },
     {
       "kind": "flow",
@@ -22,25 +22,25 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-28",
       "count": 14,
       "inflow": {
-        "SPY": 26677313024.4,
-        "XLV": 887054997.65,
-        "XLY": 872991378.55,
-        "XLK": 724427544.15,
-        "XBI": 519108949.98,
-        "XLC": 514343094.2,
-        "XLP": 452867379.65,
-        "XLE": 272730587.9,
-        "XLRE": 247984824.05,
-        "XLI": 48572665.45
+        "SPY": 21884810964.8,
+        "XLV": 780248579.45,
+        "XLY": 702244157.45,
+        "XLK": 656904842.65,
+        "XBI": 500290046.33,
+        "XLP": 439469878.25,
+        "XLC": 383860894,
+        "XLE": 275062747.15,
+        "XLRE": 259056184.05,
+        "XLU": 182037062.15
       },
       "outflow": {
-        "XLF": -1558318709.5,
-        "KRE": -960565039.35,
-        "XLB": -48363262.15,
-        "XLU": -2965765.5
+        "XLF": -1379975986.4,
+        "KRE": -935703003.2,
+        "XLI": -93212322.9,
+        "XLB": -26326369.75
       }
     },
     "breadth": {
