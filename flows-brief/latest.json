@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-30T05:52:32.676815+00:00",
-  "written_at": "2026-12-30T05:52:56.208Z",
+  "snapshot_generated_at": "2026-12-30T06:52:53.629416+00:00",
+  "written_at": "2026-12-30T07:52:47.255Z",
   "items": [
     {
       "kind": "positioning",
@@ -11,8 +11,8 @@
     },
     {
       "kind": "flow",
-      "zh": "截至12月28日的五個交易日，14隻ETF中10隻錄得估算淨流入；SPY淨流入218.85億美元、XLF淨流出13.80億美元、KRE淨流出9.36億美元。",
-      "en": "Over the five sessions through Dec 28, 10 of 14 tracked ETFs had estimated net inflows. SPY recorded $21.88B in net inflows; XLF and KRE recorded $1.38B and $935.7M in net outflows, respectively."
+      "zh": "截至12月29日的五個交易日，14隻ETF中10隻錄得估算淨流入；SPY由前一日的五日淨流入轉為淨流出63.49億美元，XLF淨流出9.53億美元，XLK淨流入7.51億美元。",
+      "en": "Over the five sessions through Dec 29, 10 of 14 tracked ETFs had estimated net inflows. SPY reversed its prior five-session inflow to a $6.35B net outflow; XLF saw $952.9M in outflows, while XLK saw $750.5M in inflows."
     },
     {
       "kind": "flow",
@@ -22,25 +22,29 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "count": 14,
       "inflow": {
-        "SPY": 21884810964.8,
-        "XLV": 780248579.45,
-        "XLY": 702244157.45,
-        "XLK": 656904842.65,
-        "XBI": 500290046.33,
-        "XLP": 439469878.25,
-        "XLC": 383860894,
-        "XLE": 275062747.15,
-        "XLRE": 259056184.05,
-        "XLU": 182037062.15
+        "XLK": 750513690.6,
+        "XLV": 588755606.1,
+        "XLY": 390483648.2,
+        "XLP": 507490915.55,
+        "XLE": 403240012.85,
+        "XLI": 23547269,
+        "XLU": 267345907.75,
+        "XLRE": 118597905.65,
+        "XLC": 615457276,
+        "XBI": 133954591.7
       },
       "outflow": {
-        "XLF": -1379975986.4,
-        "KRE": -935703003.2,
-        "XLI": -93212322.9,
-        "XLB": -26326369.75
+        "SPY": -6349172723.6,
+        "XLF": -952931632.75,
+        "XLB": -114245112.55,
+        "KRE": -511114492.25
+      },
+      "prior_spy_5_session": {
+        "as_of": "2026-12-28",
+        "usd": 21884810964.8
       }
     },
     "breadth": {
