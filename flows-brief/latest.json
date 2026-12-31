@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2026-12-31T06:02:07.195690+00:00",
-  "written_at": "2026-12-31T06:52:48.760Z",
+  "snapshot_generated_at": "2026-12-31T07:02:31.984717+00:00",
+  "written_at": "2026-12-31T07:53:12.138Z",
   "items": [
     {
       "kind": "positioning",
@@ -11,8 +11,8 @@
     },
     {
       "kind": "flow",
-      "zh": "截至12月29日的五個交易日，14隻ETF中10隻錄得估算淨流入；SPY由前一日的五日淨流入轉為淨流出63.49億美元，XLF淨流出9.53億美元，XLK淨流入7.51億美元。",
-      "en": "Over the five sessions through Dec 29, 10 of 14 tracked ETFs had estimated net inflows. SPY reversed its prior five-session inflow to a $6.35B net outflow; XLF saw $952.9M in outflows, while XLK saw $750.5M in inflows."
+      "zh": "截至12月30日的五個交易日，14隻ETF中6隻錄得估算淨流入，較上一期10隻減少。XLF淨流出10.32億美元，XLK淨流入7.18億美元；SPY淨流出收窄至8.52億美元。",
+      "en": "Over the five sessions through Dec 30, 6 of 14 tracked ETFs had estimated net inflows, down from 10 in the preceding window. XLF saw $1.032B in outflows, XLK $717.6M in inflows, and SPY's net outflow narrowed to $852.2M."
     },
     {
       "kind": "flow",
@@ -22,29 +22,29 @@
   ],
   "evidence": {
     "etf_5_session": {
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-30",
       "count": 14,
       "inflow": {
-        "XLK": 750513690.6,
-        "XLV": 588755606.1,
-        "XLY": 390483648.2,
-        "XLP": 507490915.55,
-        "XLE": 403240012.85,
-        "XLI": 23547269,
-        "XLU": 267345907.75,
-        "XLRE": 118597905.65,
-        "XLC": 615457276,
-        "XBI": 133954591.7
+        "XLK": 717639569.85,
+        "XLY": 130731734.2,
+        "XLE": 40106683.7,
+        "XLU": 310322557.25,
+        "XLRE": 61073426.95,
+        "XLC": 212482005.15
       },
       "outflow": {
-        "SPY": -6349172723.6,
-        "XLF": -952931632.75,
-        "XLB": -114245112.55,
-        "KRE": -511114492.25
+        "SPY": -852244875.9,
+        "XLF": -1031788335.15,
+        "XLV": -27324610.75,
+        "XLP": -252694077.8,
+        "XLI": -143253424.75,
+        "XLB": -28248184.8,
+        "XBI": -367993198.43,
+        "KRE": -446376412.85
       },
       "prior_spy_5_session": {
-        "as_of": "2026-12-28",
-        "usd": 21884810964.8
+        "as_of": "2026-12-29",
+        "usd": -6349172723.6
       }
     },
     "breadth": {
