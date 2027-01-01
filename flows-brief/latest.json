@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "dot",
-  "snapshot_generated_at": "2027-01-01T07:12:07.165010+00:00",
-  "written_at": "2027-01-01T07:52:51.698Z",
+  "snapshot_generated_at": "2027-01-01T10:13:17.424799+00:00",
+  "written_at": "2027-01-01T10:52:39.690Z",
   "items": [
     {
       "kind": "positioning",
@@ -16,8 +16,8 @@
     },
     {
       "kind": "data_quality",
-      "zh": "12月31日美國現貨ETF暫收到BTC 5／12隻、ETH 5／11隻報告，未足以判斷全日淨流量。最後完整核對的12月30日：BTC淨流入5,320萬美元，ETH淨流入2,190萬美元。",
-      "en": "Dec 31 U.S. spot ETF reporting is still partial (BTC 5/12, ETH 5/11); full-day net flows remain unknown. Last complete, reconciled Dec 30 totals: BTC +$53.2M, ETH +$21.9M."
+      "zh": "12月31日美國現貨ETF暫收到BTC 6／12隻、ETH 6／11隻報告，未足以判斷全日淨流量。最後完整核對的12月30日：BTC淨流入5,320萬美元，ETH淨流入2,190萬美元。",
+      "en": "Dec 31 U.S. spot ETF reporting is still partial (BTC 6/12, ETH 6/11); full-day net flows remain unknown. Last complete, reconciled Dec 30 totals: BTC +$53.2M, ETH +$21.9M."
     }
   ],
   "evidence": {
@@ -60,7 +60,7 @@
     "crypto": {
       "BTC": {
         "date": "2026-12-31",
-        "reported": 5,
+        "reported": 6,
         "fund_count": 12,
         "complete": false,
         "reconciled": true,
@@ -68,7 +68,7 @@
       },
       "ETH": {
         "date": "2026-12-31",
-        "reported": 5,
+        "reported": 6,
         "fund_count": 11,
         "complete": false,
         "reconciled": true,
